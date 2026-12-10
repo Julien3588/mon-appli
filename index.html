@@ -3,95 +3,238 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ultimate Clicker v4.0</title>
+<title>Ultimate Clicker v5.0</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-gradient: linear-gradient(135deg, #0b1024, #162952, #26144d);
+    --accent: #6c5ce7;
+    --panel-bg: rgba(18, 28, 56, 0.88);
+    --panel-border: rgba(114, 138, 214, 0.35);
+    --gold: #ffd447;
+}
 
 body {
     margin: 0;
-    font-family: Arial, sans-serif;
-    background: var(--bg-gradient, linear-gradient(135deg, #101329, #182c55, #25164b));
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--bg-gradient);
     color: #ffffff;
-    text-align: center;
     min-height: 100vh;
+    overflow-x: hidden;
     transition: background 0.5s ease;
 }
 
+@media (min-width: 1025px) {
+    body {
+        height: 100vh;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+    }
+}
+
+/* Barre supérieure */
 header {
-    padding: 22px 12px;
-    background: rgba(16, 21, 43, 0.9);
-    border-bottom: 2px solid var(--accent, #6655ff);
+    padding: 10px 18px;
+    background: rgba(10, 15, 34, 0.92);
+    border-bottom: 2px solid var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    z-index: 10;
+}
+
+.brand {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
 }
 
 h1 {
     margin: 0;
-    color: #ffd447;
-    font-size: 32px;
-    text-shadow: 0 0 15px #ffae00;
+    color: var(--gold);
+    font-size: 22px;
+    text-shadow: 0 0 14px rgba(255, 174, 0, 0.7);
+    letter-spacing: 0.5px;
 }
 
 .subtitle {
-    margin: 6px 0 0;
-    color: #aab8e9;
+    margin: 0;
+    color: #b7c6f5;
+    font-size: 13px;
 }
 
 .top-controls {
-    margin-top: 12px;
     display: flex;
-    justify-content: center;
-    gap: 10px;
+    align-items: center;
+    gap: 8px;
     flex-wrap: wrap;
 }
 
 .pill-btn {
-    background: #222e52;
+    background: #1f2d54;
     color: #ffffff;
-    border: 1px solid var(--accent, #6655ff);
+    border: 1px solid var(--accent);
     border-radius: 999px;
-    padding: 7px 14px;
-    font-size: 13px;
+    padding: 6px 12px;
+    font-size: 12px;
     font-weight: bold;
     cursor: pointer;
+    transition: transform 0.1s ease, filter 0.15s ease;
 }
 
-.pill-btn:hover {
-    filter: brightness(1.15);
+.pill-btn:hover:not(:disabled) {
+    filter: brightness(1.18);
+    transform: translateY(-1px);
+}
+
+.pill-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
 }
 
 #feverBanner {
     display: none;
-    max-width: 560px;
-    margin: 14px auto 0;
-    padding: 10px 16px;
-    border-radius: 12px;
-    background: linear-gradient(90deg, #ff9900, #ff3d7f);
+    width: 100%;
+    padding: 6px 14px;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #ff8800, #ff2e7e);
     color: #ffffff;
     font-weight: bold;
-    box-shadow: 0 0 20px rgba(255, 140, 0, 0.65);
+    font-size: 13px;
+    text-align: center;
+    box-shadow: 0 0 18px rgba(255, 100, 90, 0.65);
+}
+
+/* Grille principale sans scroll molette sur desktop */
+.app-shell {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 250px minmax(300px, 1.05fr) minmax(360px, 1.35fr);
+    gap: 12px;
+    padding: 12px;
+}
+
+.side-left, .center-stage, .right-panel {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.panel {
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+    border-radius: 16px;
+    padding: 12px;
+    backdrop-filter: blur(6px);
+}
+
+.panel-title {
+    margin: 0 0 8px;
+    color: var(--gold);
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Colonne gauche : plein de boutons d'action & boosts */
+.side-left {
+    overflow-y: auto;
+}
+
+.action-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+}
+
+.side-btn {
+    background: linear-gradient(145deg, #253666, #1b274b);
+    color: #ffffff;
+    border: 1px solid rgba(130, 155, 235, 0.45);
+    border-radius: 10px;
+    padding: 8px 8px;
+    font-size: 11.5px;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: center;
+    line-height: 1.25;
+    transition: transform 0.08s ease, filter 0.15s ease, border-color 0.15s ease;
+}
+
+.side-btn.full {
+    grid-column: 1 / -1;
+}
+
+.side-btn.accent {
+    background: linear-gradient(135deg, #7458ff, #4932c9);
+    border-color: #b4a5ff;
+}
+
+.side-btn.gold {
+    background: linear-gradient(135deg, #ff9d00, #e84855);
+    border-color: #ffe28a;
+}
+
+.side-btn.danger {
+    background: linear-gradient(135deg, #9e273d, #661726);
+    border-color: #ff7b93;
+}
+
+.side-btn:hover:not(:disabled) {
+    filter: brightness(1.18);
+    transform: translateY(-1px);
+}
+
+.side-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.boost-status {
+    font-size: 11.5px;
+    color: #cfe0ff;
+    background: rgba(11, 17, 36, 0.65);
+    border-radius: 10px;
+    padding: 8px 10px;
+    line-height: 1.45;
+}
+
+/* Colonne centrale : niveau, stats compacts, pièce géante */
+.center-stage {
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    overflow-y: auto;
 }
 
 .level-box {
-    max-width: 640px;
-    margin: 18px auto 0;
-    padding: 12px 16px;
-    background: rgba(24, 36, 67, 0.88);
-    border: 1px solid #5266a5;
-    border-radius: 14px;
+    width: 100%;
+    padding: 10px 14px;
 }
 
 .level-header {
     display: flex;
     justify-content: space-between;
     font-weight: bold;
-    margin-bottom: 8px;
-    font-size: 15px;
+    font-size: 13px;
+    margin-bottom: 6px;
 }
 
 .xp-bar {
     width: 100%;
-    height: 14px;
-    background: #10172e;
+    height: 11px;
+    background: #0d1326;
     border-radius: 999px;
     overflow: hidden;
     border: 1px solid #40538c;
@@ -105,70 +248,274 @@ h1 {
 }
 
 .stats {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin: 20px 10px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
 }
 
 .stat {
-    background: rgba(34, 46, 82, 0.92);
-    border: 1px solid #5266a5;
-    border-radius: 15px;
-    padding: 14px 18px;
-    min-width: 135px;
+    background: rgba(31, 43, 79, 0.92);
+    border: 1px solid rgba(114, 138, 214, 0.35);
+    border-radius: 12px;
+    padding: 8px 10px;
+    font-size: 12px;
 }
 
 .stat strong {
     display: block;
-    color: #ffd447;
-    font-size: 22px;
-    margin-top: 6px;
+    color: var(--gold);
+    font-size: 16px;
+    margin-top: 3px;
 }
 
 .click-zone {
     position: relative;
-    display: inline-block;
-    margin: 8px 0 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 4px 0;
 }
 
 #coinButton {
-    width: 190px;
-    height: 190px;
+    width: 164px;
+    height: 164px;
     border-radius: 50%;
-    border: 7px solid #ffe58a;
-    background: radial-gradient(circle, #fff07a, #ffad00, #e66a00);
-    box-shadow: 0 0 35px #ffae00, 0 9px 0 #984500;
-    font-size: 68px;
+    border: 6px solid #ffe58a;
+    background: radial-gradient(circle at 30% 30%, #fff49c, #ffad00, #d95b00);
+    box-shadow: 0 0 32px rgba(255, 174, 0, 0.65), 0 8px 0 #8a3d00;
+    font-size: 62px;
     cursor: pointer;
-    transition: transform 0.08s ease, background 0.3s ease;
+    transition: transform 0.08s ease, background 0.3s ease, box-shadow 0.3s ease;
     user-select: none;
 }
 
 #coinButton.fever {
     border-color: #ff9ee2;
-    background: radial-gradient(circle, #fff59d, #ff6ec7, #7b2cbf);
-    box-shadow: 0 0 45px #ff5ec4, 0 9px 0 #4a148c;
+    background: radial-gradient(circle at 30% 30%, #fff59d, #ff6ec7, #6a1b9a);
+    box-shadow: 0 0 42px rgba(255, 94, 196, 0.85), 0 8px 0 #420f7a;
 }
 
 #coinButton:active {
-    transform: scale(0.91);
+    transform: scale(0.92);
 }
 
+.combo-pill {
+    margin-top: 8px;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 212, 71, 0.16);
+    border: 1px solid rgba(255, 212, 71, 0.45);
+    color: #ffe680;
+}
+
+.hint-text {
+    margin: 0;
+    font-size: 12px;
+    color: #b7c6f5;
+}
+
+#message {
+    width: 100%;
+    min-height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 12.5px;
+    color: #9effb8;
+    background: rgba(11, 18, 38, 0.7);
+    border-radius: 10px;
+    padding: 6px 10px;
+}
+
+/* Colonne droite : onglets pour éviter tout scroll inutile */
+.right-panel {
+    overflow: hidden;
+}
+
+.tabs-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+}
+
+.tab-btn {
+    background: #1d2b52;
+    color: #d6e0ff;
+    border: 1px solid #495f9e;
+    border-radius: 10px;
+    padding: 8px 6px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.tab-btn.active {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: #c5baff;
+}
+
+.tab-content {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.tab-pane {
+    display: none;
+}
+
+.tab-pane.active {
+    display: block;
+}
+
+.buy-bar {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.buy-mode {
+    background: #222e52;
+    color: #dce5ff;
+    border: 1px solid #5266a5;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.buy-mode.active {
+    background: var(--accent);
+    border-color: #b7adff;
+    color: #ffffff;
+}
+
+.upgrade {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: #253563;
+    border: 1px solid #4f67ab;
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    font-size: 12.5px;
+}
+
+.upgrade button, .rebirthButton {
+    background: linear-gradient(135deg, #7458ff, #4932c9);
+    color: #ffffff;
+    border: none;
+    border-radius: 9px;
+    padding: 9px 12px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    min-width: 135px;
+}
+
+.upgrade button:disabled, .rebirthButton:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.worlds-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 10px;
+}
+
+.world-card {
+    background: #222e52;
+    border: 2px solid #4c62a3;
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12.5px;
+}
+
+.world-card.active-world {
+    border-color: var(--gold);
+    box-shadow: 0 0 12px rgba(255, 212, 71, 0.3);
+}
+
+.world-card button {
+    background: linear-gradient(135deg, #7458ff, #4932c9);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.world-card button.equipped {
+    background: #2b7a4b;
+}
+
+.rebirth {
+    background: linear-gradient(135deg, #44215f, #251947);
+    border: 2px solid #c17aff;
+    border-radius: 14px;
+    padding: 16px;
+    text-align: center;
+}
+
+.rebirthButton {
+    background: linear-gradient(135deg, #ff9c32, #d64dff);
+    font-size: 14px;
+    padding: 11px 16px;
+    margin-top: 8px;
+}
+
+.achievements {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 8px;
+}
+
+.badge {
+    background: #222e52;
+    border: 1px solid #485b96;
+    border-radius: 10px;
+    padding: 10px;
+    font-size: 12px;
+    opacity: 0.55;
+}
+
+.badge.unlocked {
+    border-color: var(--gold);
+    background: #2d3b6b;
+    opacity: 1;
+}
+
+/* Coffre flottant et particules */
 #bonusButton {
     display: none;
     position: fixed;
-    right: 24px;
-    bottom: 24px;
-    z-index: 20;
+    right: 20px;
+    bottom: 20px;
+    z-index: 30;
     background: linear-gradient(135deg, #ffe55c, #ff8800);
     color: #16182c;
     border: 3px solid #fff6b3;
     border-radius: 999px;
-    padding: 14px 20px;
+    padding: 12px 18px;
     font-weight: bold;
-    font-size: 15px;
+    font-size: 13px;
     cursor: pointer;
     box-shadow: 0 0 22px rgba(255, 200, 40, 0.85);
     animation: pulse 1s infinite alternate;
@@ -184,197 +531,41 @@ h1 {
     pointer-events: none;
     color: #ffe15a;
     font-weight: bold;
-    font-size: 22px;
-    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
+    font-size: 20px;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
     animation: floatUp 0.8s ease-out forwards;
-    z-index: 15;
+    z-index: 25;
+}
+
+.particle {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 24;
+    animation: burst 0.65s ease-out forwards;
 }
 
 @keyframes floatUp {
-    to { transform: translateY(-85px); opacity: 0; }
+    to { transform: translateY(-75px); opacity: 0; }
 }
 
-h2 {
-    color: #ffd447;
-    margin-top: 0;
-}
-
-.container {
-    max-width: 920px;
-    margin: 24px auto;
-    padding: 12px;
-}
-
-.buy-bar {
-    display: flex;
-    justify-content: center;
-    gap: 8px;
-    margin-bottom: 16px;
-}
-
-.buy-mode {
-    background: #222e52;
-    color: #dce5ff;
-    border: 1px solid #5266a5;
-    border-radius: 8px;
-    padding: 8px 14px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.buy-mode.active {
-    background: var(--accent, #6655ff);
-    border-color: #b7adff;
-    color: #ffffff;
-}
-
-.shop {
-    background: rgba(24, 36, 67, 0.9);
-    border: 1px solid #5266a5;
-    border-radius: 20px;
-    padding: 20px;
-    margin: 18px 0;
-}
-
-.worlds-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-    gap: 12px;
-    margin-top: 12px;
-}
-
-.world-card {
-    background: #222e52;
-    border: 2px solid #4c62a3;
-    border-radius: 14px;
-    padding: 14px;
-    text-align: left;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 10px;
-}
-
-.world-card.active-world {
-    border-color: #ffd447;
-    box-shadow: 0 0 14px rgba(255, 212, 71, 0.35);
-}
-
-.world-card button {
-    background: linear-gradient(135deg, #7458ff, #4932c9);
-    color: #ffffff;
-    border: none;
-    border-radius: 9px;
-    padding: 9px 12px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.world-card button.equipped {
-    background: #2b7a4b;
-}
-
-.upgrade {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    background: #293966;
-    border: 1px solid #536cb0;
-    border-radius: 13px;
-    padding: 14px 16px;
-    margin: 10px 0;
-    text-align: left;
-}
-
-.upgrade button, .rebirthButton {
-    background: linear-gradient(135deg, #7458ff, #4932c9);
-    color: #ffffff;
-    border: none;
-    border-radius: 10px;
-    padding: 12px 16px;
-    font-weight: bold;
-    cursor: pointer;
-    min-width: 160px;
-}
-
-button:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
-}
-
-.upgrade button:hover:not(:disabled),
-.rebirthButton:hover:not(:disabled),
-.world-card button:hover:not(:disabled),
-.buy-mode:hover {
-    filter: brightness(1.18);
-}
-
-.rebirth {
-    background: linear-gradient(135deg, #44215f, #251947);
-    border: 2px solid #c17aff;
-    border-radius: 20px;
-    padding: 24px;
-    margin: 22px 0;
-}
-
-.rebirthButton {
-    background: linear-gradient(135deg, #ff9c32, #d64dff);
-    font-size: 17px;
-}
-
-.achievements {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 10px;
-    margin-top: 12px;
-}
-
-.badge {
-    background: #222e52;
-    border: 1px solid #485b96;
-    border-radius: 12px;
-    padding: 12px;
-    text-align: left;
-    opacity: 0.5;
-}
-
-.badge.unlocked {
-    border-color: #ffd447;
-    background: #2d3b6b;
-    opacity: 1;
-}
-
-#message {
-    min-height: 24px;
-    font-weight: bold;
-    color: #9effb8;
-    margin: 16px 0;
-}
-
-.reset {
-    background: #a52e45;
-    color: #ffffff;
-    border: 0;
-    padding: 12px 18px;
-    border-radius: 10px;
-    cursor: pointer;
-    font-weight: bold;
-}
-
-footer {
-    color: #8290b9;
-    padding: 24px;
-}
-
-@media (max-width: 540px) {
-    h1 { font-size: 25px; }
-    .upgrade {
-        flex-direction: column;
-        align-items: stretch;
-        font-size: 14px;
+@keyframes burst {
+    to {
+        transform: translate(var(--dx), var(--dy)) scale(0.2);
+        opacity: 0;
     }
-    .upgrade button { width: 100%; }
+}
+
+/* Responsive mobile / tablette */
+@media (max-width: 1024px) {
+    .app-shell {
+        grid-template-columns: 1fr;
+    }
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 </style>
 </head>
@@ -382,102 +573,123 @@ footer {
 <body>
 
 <header>
-    <h1 id="gameTitle">💎 ULTIMATE CLICKER</h1>
-    <p class="subtitle" id="worldSubtitle">Monde actif : Vallée Dorée (x1)</p>
+    <div class="brand">
+        <h1 id="gameTitle">💎 ULTIMATE CLICKER v5.0</h1>
+        <p class="subtitle" id="worldSubtitle">Monde actif : Vallée Dorée (x1)</p>
+    </div>
     <div class="top-controls">
         <button id="soundToggle" class="pill-btn" type="button">🔊 Son : Activé</button>
+        <button id="particlesToggle" class="pill-btn" type="button">✨ Particules : Oui</button>
+        <button id="quickSaveBtn" class="pill-btn" type="button">💾 Sauvegarder</button>
     </div>
     <div id="feverBanner">🔥 FIÈVRE DORÉE ACTIVE : gains x2 pendant <span id="feverTimer">15</span>s !</div>
 </header>
 
-<div class="level-box">
-    <div class="level-header">
-        <span>⭐ Niveau <span id="playerLevel">1</span> (+<span id="levelBonusPct">0</span>% gains)</span>
-        <span>XP : <span id="xpCurrent">0</span> / <span id="xpNeeded">50</span></span>
-    </div>
-    <div class="xp-bar">
-        <div id="xpFill" class="xp-fill"></div>
-    </div>
-</div>
+<div class="app-shell">
 
-<div class="stats">
-    <div class="stat">
-        🪙 Pièces
-        <strong id="coins">0</strong>
-    </div>
-    <div class="stat">
-        ⚡ Par clic
-        <strong id="power">1</strong>
-    </div>
-    <div class="stat">
-        🚀 Par seconde
-        <strong id="auto">0</strong>
-    </div>
-    <div class="stat">
-        👑 Rebirths
-        <strong id="rebirths">0</strong>
-    </div>
-    <div class="stat">
-        🖱️ Clics totaux
-        <strong id="totalClicks">0</strong>
-    </div>
-</div>
+    <!-- COLONNE GAUCHE : Boutons d'action rapide & boosts -->
+    <aside class="side-left">
+        <div class="panel">
+            <h2 class="panel-title">⚡ ACTIONS RAPIDES</h2>
+            <div class="action-grid">
+                <button id="sideChestBtn" class="side-btn gold full" type="button">🎁 Coffre Rapide</button>
+                <button id="sideFeverBtn" class="side-btn accent" type="button">🔥 Mini Fièvre<br><small>(500 🪙)</small></button>
+                <button id="sideSurgeBtn" class="side-btn accent" type="button">⚡ Surtension x3<br><small>(15s • 1 500 🪙)</small></button>
+                <button id="sideBuyClickBtn" class="side-btn" type="button">🛒 +1 Clic Top</button>
+                <button id="sideBuyAutoBtn" class="side-btn" type="button">🤖 +1 Auto Top</button>
+                <button id="tabBtnShop" class="side-btn" type="button">📈 Améliorations</button>
+                <button id="tabBtnWorlds" class="side-btn" type="button">🌍 Mondes</button>
+                <button id="tabBtnRebirth" class="side-btn" type="button">🌟 Rebirth</button>
+                <button id="tabBtnAch" class="side-btn" type="button">🏆 Succès</button>
+                <button id="resetButton" class="side-btn danger full" type="button">🗑️ Réinitialiser</button>
+            </div>
+        </div>
 
-<div class="click-zone">
-    <button id="coinButton" aria-label="Cliquer pour gagner des pièces">🪙</button>
+        <div class="panel">
+            <h2 class="panel-title">📊 MULTIPLICATEURS</h2>
+            <div class="boost-status" id="multBreakdown">
+                Chargement...
+            </div>
+        </div>
+    </aside>
+
+    <!-- COLONNE CENTRALE : Pièce, XP, Stats & Messages -->
+    <main class="center-stage">
+        <div class="panel level-box">
+            <div class="level-header">
+                <span>⭐ Niveau <span id="playerLevel">1</span> (+<span id="levelBonusPct">0</span>% gains)</span>
+                <span>XP : <span id="xpCurrent">0</span> / <span id="xpNeeded">50</span></span>
+            </div>
+            <div class="xp-bar">
+                <div id="xpFill" class="xp-fill"></div>
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="stat">🪙 Pièces<strong id="coins">0</strong></div>
+            <div class="stat">⚡ Par clic<strong id="power">1</strong></div>
+            <div class="stat">🚀 Par seconde<strong id="auto">0</strong></div>
+            <div class="stat">👑 Rebirths<strong id="rebirths">0</strong></div>
+            <div class="stat">🖱️ Clics<strong id="totalClicks">0</strong></div>
+            <div class="stat">🔥 Combo<strong id="comboDisplay">x1.0</strong></div>
+        </div>
+
+        <div class="click-zone">
+            <button id="coinButton" aria-label="Cliquer pour gagner des pièces">🪙</button>
+            <div class="combo-pill" id="comboPill">Combo : 0 clics rapides (max +25%)</div>
+        </div>
+
+        <p class="hint-text">Clique vite pour monter le combo et tenter d'activer la Fièvre dorée !</p>
+
+        <div id="message">Bienvenue dans Ultimate Clicker v5.0 !</div>
+    </main>
+
+    <!-- COLONNE DROITE : Boutique, Mondes, Rebirth, Succès -->
+    <section class="panel right-panel">
+        <div class="tabs-bar">
+            <button class="tab-btn active" data-tab="shop">🛒 Boutique</button>
+            <button class="tab-btn" data-tab="worlds">🌍 Mondes</button>
+            <button class="tab-btn" data-tab="rebirth">🌟 Rebirth</button>
+            <button class="tab-btn" data-tab="ach">🏆 Succès</button>
+        </div>
+
+        <div class="tab-content" style="margin-top:10px;">
+            <div id="pane-shop" class="tab-pane active">
+                <div class="buy-bar">
+                    <button class="buy-mode active" data-qty="1">Acheter x1</button>
+                    <button class="buy-mode" data-qty="10">Acheter x10</button>
+                    <button class="buy-mode" data-qty="max">Max</button>
+                </div>
+                <h2 class="panel-title">🛒 AMÉLIORATIONS DE CLIC</h2>
+                <div id="clickShop"></div>
+                <h2 class="panel-title" style="margin-top:12px;">🤖 AMÉLIORATIONS AUTOMATIQUES</h2>
+                <div id="autoShop"></div>
+            </div>
+
+            <div id="pane-worlds" class="tab-pane">
+                <h2 class="panel-title">🌍 MONDES DISPONIBLES</h2>
+                <div id="worldsList" class="worlds-grid"></div>
+            </div>
+
+            <div id="pane-rebirth" class="tab-pane">
+                <div class="rebirth">
+                    <h2 style="margin:0 0 8px; color:#ffd447;">🌟 REBIRTH</h2>
+                    <p style="margin:0 0 8px; font-size:13px;">Recommence à zéro et gagne un multiplicateur permanent !</p>
+                    <p id="rebirthInfo" style="font-size:13px; font-weight:bold;">Prix : 100 000 pièces</p>
+                    <button class="rebirthButton" id="rebirthButton" type="button">🌟 FAIRE UN REBIRTH</button>
+                </div>
+            </div>
+
+            <div id="pane-ach" class="tab-pane">
+                <h2 class="panel-title">🏆 SUCCÈS</h2>
+                <div id="achievementsList" class="achievements"></div>
+            </div>
+        </div>
+    </section>
+
 </div>
-<p>Clique sur la pièce pour gagner des pièces et de l'XP (et tenter d'activer la Fièvre dorée) !</p>
 
 <button id="bonusButton" type="button">✨ Coffre doré ! (+Bonus)</button>
-
-<div class="container">
-
-    <div class="shop">
-        <h2>🌍 MONDES</h2>
-        <div id="worldsList" class="worlds-grid"></div>
-    </div>
-
-    <div class="buy-bar">
-        <button class="buy-mode active" data-qty="1">Acheter x1</button>
-        <button class="buy-mode" data-qty="10">Acheter x10</button>
-        <button class="buy-mode" data-qty="max">Max</button>
-    </div>
-
-    <div class="shop">
-        <h2>🛒 BOUTIQUE DE CLICS</h2>
-        <div id="clickShop"></div>
-    </div>
-
-    <div class="shop">
-        <h2>🤖 BOUTIQUE AUTOMATIQUE</h2>
-        <div id="autoShop"></div>
-    </div>
-
-    <div class="rebirth">
-        <h2>🌟 REBIRTH</h2>
-        <p>Recommence à zéro et gagne un multiplicateur permanent !</p>
-        <p id="rebirthInfo">Prix : 100 000 pièces</p>
-        <button class="rebirthButton" id="rebirthButton" type="button">
-            🌟 FAIRE UN REBIRTH
-        </button>
-    </div>
-
-    <div class="shop">
-        <h2>🏆 SUCCÈS</h2>
-        <div id="achievementsList" class="achievements"></div>
-    </div>
-
-    <p id="message">Bonne chance !</p>
-
-    <button class="reset" id="resetButton" type="button">
-        Réinitialiser la sauvegarde
-    </button>
-
-</div>
-
-<footer>
-    Ultimate Clicker - Version 4.0 🎮
-</footer>
 
 <script>
 const PRICE_GROWTH = 1.65;
@@ -490,8 +702,8 @@ const worlds = [
         icon: "🪙",
         unlockCost: 0,
         mult: 1,
-        bg: "linear-gradient(135deg, #101329, #182c55, #25164b)",
-        accent: "#6655ff"
+        bg: "linear-gradient(135deg, #0b1024, #162952, #26144d)",
+        accent: "#6c5ce7"
     },
     {
         id: "forest",
@@ -499,7 +711,7 @@ const worlds = [
         icon: "🌿",
         unlockCost: 15000,
         mult: 2,
-        bg: "linear-gradient(135deg, #0b241b, #14452f, #1d3557)",
+        bg: "linear-gradient(135deg, #092118, #12422d, #1a3354)",
         accent: "#2ecc71"
     },
     {
@@ -508,7 +720,7 @@ const worlds = [
         icon: "🌋",
         unlockCost: 250000,
         mult: 4,
-        bg: "linear-gradient(135deg, #2b0d0d, #5c1914, #2e1138)",
+        bg: "linear-gradient(135deg, #290b0b, #591712, #2c0f36)",
         accent: "#ff5722"
     },
     {
@@ -517,7 +729,7 @@ const worlds = [
         icon: "🪐",
         unlockCost: 5000000,
         mult: 8,
-        bg: "linear-gradient(135deg, #09071a, #1d1147, #0b2a4a)",
+        bg: "linear-gradient(135deg, #080617, #1a0f42, #092542)",
         accent: "#d64dff"
     }
 ];
@@ -536,7 +748,8 @@ const defaultGame = {
     clickLevels: Array(UPGRADE_COUNT).fill(0),
     autoLevels: Array(UPGRADE_COUNT).fill(0),
     unlockedAchievements: [],
-    soundEnabled: true
+    soundEnabled: true,
+    particlesEnabled: true
 };
 
 const clickUpgrades = [
@@ -579,7 +792,7 @@ function normalizeLevels(arr) {
 
 function loadGame() {
     try {
-        const saved = JSON.parse(localStorage.getItem("ultimateClicker_v4"));
+        const saved = JSON.parse(localStorage.getItem("ultimateClicker_v5"));
         if (!saved) return structuredClone(defaultGame);
         const validIds = worlds.map(w => w.id);
         const unlockedWorlds = Array.isArray(saved.unlockedWorlds)
@@ -598,439 +811,4 @@ function loadGame() {
             xp: Number.isFinite(saved.xp) && saved.xp >= 0 ? saved.xp : 0,
             currentWorld,
             unlockedWorlds,
-            clickLevels: normalizeLevels(saved.clickLevels),
-            autoLevels: normalizeLevels(saved.autoLevels),
-            unlockedAchievements: Array.isArray(saved.unlockedAchievements) ? saved.unlockedAchievements : []
-        };
-    } catch {
-        return structuredClone(defaultGame);
-    }
-}
-
-let game = loadGame();
-let buyMode = "1";
-let bonusValue = 0;
-let bonusTimeout = null;
-let feverSecondsLeft = 0;
-let audioCtx = null;
-
-function getActiveWorld() {
-    return worlds.find(w => w.id === game.currentWorld) || worlds[0];
-}
-
-function xpNeededForLevel(level) {
-    return Math.floor(50 * Math.pow(1.35, level - 1));
-}
-
-function levelMultiplier() {
-    return 1 + (game.level - 1) * 0.05;
-}
-
-function addXP(amount) {
-    if (amount <= 0) return;
-    game.xp += amount;
-    let leveledUp = false;
-
-    while (game.xp >= xpNeededForLevel(game.level)) {
-        game.xp -= xpNeededForLevel(game.level);
-        game.level++;
-        const levelReward = 100 * game.level * getActiveWorld().mult;
-        game.coins += levelReward;
-        leveledUp = true;
-    }
-
-    if (leveledUp) {
-        playTone(820, 0.18, "triangle");
-        setMessage(`⭐ Niveau ${game.level} atteint ! Bonus +5% permanent et pièces offertes !`);
-    }
-}
-
-function playTone(freq, duration = 0.08, type = "sine") {
-    if (!game.soundEnabled) return;
-    try {
-        if (!audioCtx) {
-            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-            if (AudioContextClass) audioCtx = new AudioContextClass();
-        }
-        if (!audioCtx) return;
-        if (audioCtx.state === "suspended") audioCtx.resume();
-
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = type;
-        osc.frequency.value = freq;
-        gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + duration);
-    } catch {
-        // Ignore audio errors on restricted devices
-    }
-}
-
-function feverMultiplier() {
-    return feverSecondsLeft > 0 ? 2 : 1;
-}
-
-function multiplier() {
-    return (1 + game.rebirths) * feverMultiplier() * getActiveWorld().mult * levelMultiplier();
-}
-
-function format(n) {
-    return Math.floor(n).toLocaleString("fr-FR");
-}
-
-function setMessage(text) {
-    document.getElementById("message").textContent = text;
-}
-
-function save() {
-    localStorage.setItem("ultimateClicker_v4", JSON.stringify(game));
-}
-
-function unitPrice(basePrice, level) {
-    return Math.floor(basePrice * Math.pow(PRICE_GROWTH, level));
-}
-
-function getPurchasePlan(basePrice, currentLevel, availableCoins, mode) {
-    if (mode === "max") {
-        let count = 0;
-        let totalCost = 0;
-        while (count < 500) {
-            const nextCost = unitPrice(basePrice, currentLevel + count);
-            if (totalCost + nextCost > availableCoins) break;
-            totalCost += nextCost;
-            count++;
-        }
-        const previewCost = count > 0 ? totalCost : unitPrice(basePrice, currentLevel);
-        return { count, totalCost: previewCost, displayQty: count > 0 ? count : 1, canAfford: count > 0 };
-    }
-
-    const targetQty = Number(mode);
-    let exactCost = 0;
-    for (let i = 0; i < targetQty; i++) {
-        exactCost += unitPrice(basePrice, currentLevel + i);
-    }
-    return {
-        count: availableCoins >= exactCost ? targetQty : 0,
-        totalCost: exactCost,
-        displayQty: targetQty,
-        canAfford: availableCoins >= exactCost
-    };
-}
-
-function applyWorldTheme() {
-    const world = getActiveWorld();
-    document.body.style.setProperty("--bg-gradient", world.bg);
-    document.body.style.setProperty("--accent", world.accent);
-    document.getElementById("worldSubtitle").textContent = `Monde actif : ${world.name} (x${world.mult})`;
-    if (!feverSecondsLeft) {
-        document.getElementById("coinButton").textContent = world.icon;
-    }
-}
-
-function renderWorlds() {
-    const container = document.getElementById("worldsList");
-    container.innerHTML = "";
-
-    worlds.forEach(w => {
-        const unlocked = game.unlockedWorlds.includes(w.id);
-        const isCurrent = game.currentWorld === w.id;
-
-        const card = document.createElement("div");
-        card.className = "world-card" + (isCurrent ? " active-world" : "");
-
-        card.innerHTML = `
-            <div>
-                <strong>${w.icon} ${w.name}</strong><br>
-                <small>Multiplicateur : x${w.mult}</small><br>
-                <small>${unlocked ? "Débloqué" : "Prix : " + format(w.unlockCost) + " 🪙"}</small>
-            </div>
-        `;
-
-        const btn = document.createElement("button");
-        btn.type = "button";
-
-        if (isCurrent) {
-            btn.textContent = "✓ Monde actif";
-            btn.className = "equipped";
-            btn.disabled = true;
-        } else if (unlocked) {
-            btn.textContent = "Voyager";
-            btn.onclick = () => {
-                game.currentWorld = w.id;
-                playTone(580, 0.1, "sine");
-                setMessage(`🌍 Tu es maintenant dans : ${w.name} (gains x${w.mult}) !`);
-                update();
-            };
-        } else {
-            btn.textContent = `Débloquer (${format(w.unlockCost)})`;
-            btn.disabled = game.coins < w.unlockCost;
-            btn.onclick = () => {
-                if (game.coins >= w.unlockCost && !game.unlockedWorlds.includes(w.id)) {
-                    game.coins -= w.unlockCost;
-                    game.unlockedWorlds.push(w.id);
-                    game.currentWorld = w.id;
-                    playTone(760, 0.18, "triangle");
-                    setMessage(`🎉 Nouveau monde débloqué : ${w.name} !`);
-                    update();
-                }
-            };
-        }
-
-        card.appendChild(btn);
-        container.appendChild(card);
-    });
-}
-
-function renderShop(items, levels, container, type) {
-    container.innerHTML = "";
-
-    items.forEach((item, i) => {
-        const plan = getPurchasePlan(item.price, levels[i], game.coins, buyMode);
-
-        const div = document.createElement("div");
-        div.className = "upgrade";
-
-        const info = document.createElement("div");
-        info.innerHTML = `
-            <strong>${item.icon} ${item.name}</strong><br>
-            Niveau : ${levels[i]}<br>
-            +${format(item.gain * multiplier() * plan.displayQty)} ${type === "click" ? "par clic" : "par seconde"}
-        `;
-
-        const button = document.createElement("button");
-        button.type = "button";
-        button.textContent = `Acheter (x${plan.displayQty}) : ${format(plan.totalCost)}`;
-        button.disabled = !plan.canAfford;
-
-        button.onclick = () => {
-            const freshPlan = getPurchasePlan(item.price, levels[i], game.coins, buyMode);
-            if (freshPlan.canAfford && freshPlan.count > 0) {
-                game.coins -= freshPlan.totalCost;
-                levels[i] += freshPlan.count;
-                if (type === "click") game.power += item.gain * freshPlan.count;
-                else game.auto += item.gain * freshPlan.count;
-                playTone(520, 0.09, "triangle");
-                update();
-            }
-        };
-
-        div.append(info, button);
-        container.appendChild(div);
-    });
-}
-
-function triggerFever(duration = 15) {
-    const wasActive = feverSecondsLeft > 0;
-    feverSecondsLeft = Math.max(feverSecondsLeft, duration);
-    if (!wasActive) {
-        game.feversTriggered++;
-        playTone(780, 0.16, "sawtooth");
-        setMessage("🔥 FIÈVRE DORÉE ! Tes gains sont doublés pendant 15 secondes !");
-    }
-    updateFeverUI();
-}
-
-function updateFeverUI() {
-    const banner = document.getElementById("feverBanner");
-    const timer = document.getElementById("feverTimer");
-    const coinBtn = document.getElementById("coinButton");
-
-    if (feverSecondsLeft > 0) {
-        banner.style.display = "block";
-        timer.textContent = feverSecondsLeft;
-        coinBtn.classList.add("fever");
-        coinBtn.textContent = "🔥";
-    } else {
-        banner.style.display = "none";
-        coinBtn.classList.remove("fever");
-        coinBtn.textContent = getActiveWorld().icon;
-    }
-}
-
-function updateLevelUI() {
-    const needed = xpNeededForLevel(game.level);
-    const pct = Math.min(100, Math.floor((game.xp / needed) * 100));
-    document.getElementById("playerLevel").textContent = game.level;
-    document.getElementById("levelBonusPct").textContent = (game.level - 1) * 5;
-    document.getElementById("xpCurrent").textContent = format(game.xp);
-    document.getElementById("xpNeeded").textContent = format(needed);
-    document.getElementById("xpFill").style.width = `${pct}%`;
-}
-
-function checkAchievements() {
-    let newlyUnlocked = false;
-    achievements.forEach(ach => {
-        if (!game.unlockedAchievements.includes(ach.id) && ach.check(game)) {
-            game.unlockedAchievements.push(ach.id);
-            newlyUnlocked = true;
-            playTone(880, 0.14, "sine");
-            setMessage(`🏆 Succès débloqué : ${ach.title} !`);
-        }
-    });
-
-    const list = document.getElementById("achievementsList");
-    list.innerHTML = "";
-    achievements.forEach(ach => {
-        const unlocked = game.unlockedAchievements.includes(ach.id);
-        const card = document.createElement("div");
-        card.className = "badge" + (unlocked ? " unlocked" : "");
-        card.innerHTML = `<strong>${unlocked ? "✅" : "🔒"} ${ach.title}</strong><br><small>${ach.desc}</small>`;
-        list.appendChild(card);
-    });
-
-    if (newlyUnlocked) save();
-}
-
-function update() {
-    applyWorldTheme();
-    updateLevelUI();
-
-    document.getElementById("coins").textContent = format(game.coins);
-    document.getElementById("power").textContent = format(game.power * multiplier());
-    document.getElementById("auto").textContent = format(game.auto * multiplier());
-    document.getElementById("rebirths").textContent = game.rebirths;
-    document.getElementById("totalClicks").textContent = format(game.totalClicks);
-
-    const soundBtn = document.getElementById("soundToggle");
-    soundBtn.textContent = game.soundEnabled ? "🔊 Son : Activé" : "🔇 Son : Coupé";
-
-    updateFeverUI();
-    renderWorlds();
-    renderShop(clickUpgrades, game.clickLevels, document.getElementById("clickShop"), "click");
-    renderShop(autoUpgrades, game.autoLevels, document.getElementById("autoShop"), "auto");
-
-    const rebirthPrice = 100000 * Math.pow(5, game.rebirths);
-    const nextMult = 1 + game.rebirths + 1;
-    document.getElementById("rebirthInfo").textContent =
-        `Prix : ${format(rebirthPrice)} pièces | Base rebirth actuelle : x${1 + game.rebirths} (prochain : x${nextMult})`;
-
-    document.getElementById("rebirthButton").disabled = game.coins < rebirthPrice;
-
-    checkAchievements();
-    save();
-}
-
-document.getElementById("soundToggle").onclick = () => {
-    game.soundEnabled = !game.soundEnabled;
-    if (game.soundEnabled) playTone(600, 0.08, "sine");
-    update();
-};
-
-document.querySelectorAll(".buy-mode").forEach(btn => {
-    btn.onclick = () => {
-        buyMode = btn.dataset.qty;
-        document.querySelectorAll(".buy-mode").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        update();
-    };
-});
-
-document.getElementById("coinButton").onclick = function (event) {
-    const gain = game.power * multiplier();
-    game.coins += gain;
-    game.totalClicks++;
-    addXP(5 + Math.floor(game.power * 0.25));
-    playTone(feverSecondsLeft > 0 ? 660 : 420, 0.05, "sine");
-
-    if (feverSecondsLeft === 0 && Math.random() < 0.04) {
-        triggerFever(15);
-    }
-
-    const text = document.createElement("div");
-    text.className = "clickText";
-    text.textContent = (feverSecondsLeft > 0 ? "🔥 +" : "+") + format(gain);
-    text.style.left = (event.clientX || window.innerWidth / 2) + "px";
-    text.style.top = (event.clientY || window.innerHeight / 2) + "px";
-
-    document.body.appendChild(text);
-    setTimeout(() => text.remove(), 800);
-
-    update();
-};
-
-const bonusButton = document.getElementById("bonusButton");
-
-function spawnGoldenChest() {
-    if (bonusButton.style.display === "block") return;
-    const baseGain = Math.max(25, game.auto * multiplier() * 15, game.power * multiplier() * 20);
-    bonusValue = Math.floor(baseGain);
-    bonusButton.textContent = `✨ Coffre doré ! (+${format(bonusValue)})`;
-    bonusButton.style.display = "block";
-
-    clearTimeout(bonusTimeout);
-    bonusTimeout = setTimeout(() => {
-        bonusButton.style.display = "none";
-    }, 10000);
-}
-
-bonusButton.onclick = () => {
-    game.coins += bonusValue;
-    addXP(25 * game.level);
-    bonusButton.style.display = "none";
-    clearTimeout(bonusTimeout);
-    playTone(740, 0.12, "triangle");
-    setMessage(`✨ Coffre doré récupéré : +${format(bonusValue)} pièces !`);
-
-    if (Math.random() < 0.45) {
-        triggerFever(15);
-    }
-    update();
-};
-
-document.getElementById("rebirthButton").onclick = function () {
-    const price = 100000 * Math.pow(5, game.rebirths);
-    if (game.coins >= price) {
-        if (confirm("Faire un rebirth ? Tu vas perdre tes pièces et tes améliorations, mais garder ton niveau, tes mondes débloqués, ton multiplicateur et tes succès.")) {
-            game.coins = 0;
-            game.power = 1;
-            game.auto = 0;
-            game.clickLevels = Array(UPGRADE_COUNT).fill(0);
-            game.autoLevels = Array(UPGRADE_COUNT).fill(0);
-            game.rebirths++;
-            feverSecondsLeft = 0;
-            playTone(990, 0.22, "triangle");
-            setMessage(`🌟 Rebirth réussi ! Multiplicateur de base maintenant à x${1 + game.rebirths} !`);
-            update();
-        }
-    }
-};
-
-document.getElementById("resetButton").onclick = function () {
-    if (confirm("Effacer toute ta progression, y compris niveaux, mondes, rebirths et succès ?")) {
-        feverSecondsLeft = 0;
-        game = structuredClone(defaultGame);
-        setMessage("Sauvegarde réinitialisée.");
-        update();
-    }
-};
-
-setInterval(() => {
-    const autoGainPerSec = game.auto * multiplier();
-    if (autoGainPerSec > 0) {
-        game.coins += autoGainPerSec / 10;
-        addXP((game.auto * 0.5) / 10);
-        update();
-    }
-}, 100);
-
-setInterval(() => {
-    if (feverSecondsLeft > 0) {
-        feverSecondsLeft--;
-        updateFeverUI();
-        if (feverSecondsLeft === 0) {
-            update();
-        }
-    }
-}, 1000);
-
-setInterval(spawnGoldenChest, 25000);
-
-update();
-</script>
-
-</body>
-</html>
+            clickLevels: normalizeLevels(saved
