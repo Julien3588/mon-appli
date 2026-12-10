@@ -1,119 +1,183 @@
 
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
-    <!-- Informations sur la page -->
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clicker Simulator</title>
 
-    <!-- Titre affiché dans l'onglet du navigateur -->
-    <title>Mon stage de 3e</title>
+<style>
+* {
+    box-sizing: border-box;
+}
 
-    <!-- CSS : sert à décorer la page -->
-    <style>
-        /* Style général de la page */
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #ebf8ea;
-            margin: 0;
-            padding: 0;
-            color: #333333;
-        }
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #10152d, #263b70);
+    color: white;
+    text-align: center;
+    min-height: 100vh;
+    padding: 25px 15px;
+}
 
-        /* En-tête de la page */
-        header {
-            background-color: #a62828;
-            color: white;
-            text-align: center;
-            padding: 30px;
-        }
+h1 {
+    color: #ffd700;
+    font-size: 38px;
+}
 
-        /* Les différentes parties du site */
-        section {
-            background-color: rgb(255, 255, 255);
-            margin: 20px;
-            padding: 20px;
-            border-radius: 10px;
-        }
+#coins {
+    font-size: 35px;
+    color: #ffd700;
+    margin: 25px;
+}
 
-        /* Les titres */
-        h2 {
-            color: #28a69c;
-        }
+#clickButton {
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    border: 7px solid #ffe27a;
+    background: linear-gradient(135deg, #ffca28, #ff8c00);
+    font-size: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 8px 0 #a85b00;
+    transition: 0.1s;
+}
 
-        /* Le pied de page */
-        footer {
-            background-color: #2874a6;
-            color: white;
-            text-align: center;
-            padding: 15px;
-        }
-    </style>
+#clickButton:active {
+    transform: translateY(6px);
+    box-shadow: none;
+}
+
+.shop {
+    max-width: 450px;
+    margin: 35px auto;
+    background: #192447;
+    padding: 20px;
+    border-radius: 20px;
+}
+
+.upgrade {
+    width: 100%;
+    padding: 15px;
+    margin: 8px 0;
+    border: none;
+    border-radius: 12px;
+    background: #3184ff;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.upgrade:disabled {
+    background: #555;
+    cursor: not-allowed;
+}
+
+#stats {
+    color: #a9c8ff;
+    font-size: 18px;
+}
+
+</style>
 </head>
 
 <body>
 
-    <!-- En-tête avec le titre principal -->
-    <header>
-        <h1>Mon stage de 3e</h1>
-        <p>Bienvenue sur la présentation de mon stage !</p>
-    </header>
+<h1>💎 CLICKER SIMULATOR</h1>
 
-    <!-- Présentation de l'entreprise -->
-    <section>
-        <h2>🏢 Mon entreprise</h2>
-        <p>
-            J'ai effectué mon stage de 3e chez
-            <strong> Septeo </strong>.
-        </p>
-        <p>
-            Cette entreprise se situe à Lattes.
-            Elle travaille dans le domaine de l'informatique.
-        </p>
-    </section>
+<div id="coins">🪙 0 pièces</div>
 
-    <!-- Présentation des activités -->
-    <section>
-        <h2>💼 Ce que j'ai découvert</h2>
-        <p>
-            Pendant mon stage, j'ai découvert le fonctionnement
-            de l'entreprise.
-        </p>
-        <p>
-            J'ai pu observer les professionnels et découvrir
-            leur travail quotidien.
-        </p>
-    </section>
+<p id="stats">Puissance : 1 par clic</p>
 
-    <!-- Les activités réalisées -->
-    <section>
-        <h2>🔍 Mes activités</h2>
-        <ul>
-            <li>Observer les employés au travail.</li>
-            <li>Découvrir les différents métiers.</li>
-            <li>Participer à certaines activités.</li>
-            <li>Apprendre de nouvelles choses.</li>
-        </ul>
-    </section>
+<button id="clickButton">🖱️<br>CLIQUE !</button>
 
-    <!-- Le bilan du stage -->
-    <section>
-        <h2>⭐ Mon bilan</h2>
-        <p>
-            J'ai beaucoup apprécié cette expérience car
-            elle m'a permis de découvrir le monde du travail.
-        </p>
-        <p>
-            Ce stage m'a aidé à réfléchir à mon orientation
- et à mon futur métier.
-        </p>
-    </section>
+<div class="shop">
+    <h2>🛒 BOUTIQUE</h2>
 
-    <!-- Pied de page -->
-    <footer>
-        <p>Site réalisé par Julien - Classe de 3e</p>
-    </footer>
+    <button class="upgrade" id="upgrade1">
+        ⚡ Double clic - 50 pièces
+    </button>
+
+    <button class="upgrade" id="upgrade2">
+        🔥 Super clic - 250 pièces
+    </button>
+
+    <button class="upgrade" id="upgrade3">
+        🚀 Mega clic - 1000 pièces
+    </button>
+
+    <button class="upgrade" id="upgrade4">
+        👑 Clic légendaire - 5000 pièces
+    </button>
+</div>
+
+<p>⭐ Continue à cliquer pour devenir riche !</p>
+
+<button onclick="resetGame()" style="padding:12px;border-radius:10px;cursor:pointer;">
+Réinitialiser le jeu
+</button>
+
+<script>
+
+let coins = Number(localStorage.getItem("coins")) || 0;
+let power = Number(localStorage.getItem("power")) || 1;
+
+const upgrades = [
+    {id: "upgrade1", price: 50, gain: 1},
+    {id: "upgrade2", price: 250, gain: 5},
+    {id: "upgrade3", price: 1000, gain: 20},
+    {id: "upgrade4", price: 5000, gain: 100}
+];
+
+function saveGame() {
+    localStorage.setItem("coins", coins);
+    localStorage.setItem("power", power);
+}
+
+function updateGame() {
+    document.getElementById("coins").textContent =
+        "🪙 " + coins.toLocaleString("fr-FR") + " pièces";
+
+    document.getElementById("stats").textContent =
+        "Puissance : " + power + " par clic";
+
+    upgrades.forEach(upgrade => {
+        const button = document.getElementById(upgrade.id);
+        button.disabled = coins < upgrade.price;
+    });
+
+    saveGame();
+}
+
+document.getElementById("clickButton").onclick = function() {
+    coins += power;
+    updateGame();
+};
+
+upgrades.forEach(upgrade => {
+    document.getElementById(upgrade.id).onclick = function() {
+        if (coins >= upgrade.price) {
+            coins -= upgrade.price;
+            power += upgrade.gain;
+            updateGame();
+        }
+    };
+});
+
+function resetGame() {
+    if (confirm("Veux-tu vraiment recommencer à zéro ?")) {
+        coins = 0;
+        power = 1;
+        updateGame();
+    }
+}
+
+updateGame();
+
+</script>
 
 </body>
 </html>
