@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ultimate Clicker v3.0</title>
+<title>Ultimate Clicker v3.5</title>
 
 <style>
 * { box-sizing: border-box; }
@@ -33,6 +33,41 @@ h1 {
 .subtitle {
     margin: 6px 0 0;
     color: #aab8e9;
+}
+
+.top-controls {
+    margin-top: 12px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.pill-btn {
+    background: #222e52;
+    color: #ffffff;
+    border: 1px solid #6655ff;
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.pill-btn:hover {
+    filter: brightness(1.15);
+}
+
+#feverBanner {
+    display: none;
+    max-width: 560px;
+    margin: 14px auto 0;
+    padding: 10px 16px;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #ff9900, #ff3d7f);
+    color: #ffffff;
+    font-weight: bold;
+    box-shadow: 0 0 20px rgba(255, 140, 0, 0.65);
 }
 
 .stats {
@@ -75,6 +110,12 @@ h1 {
     cursor: pointer;
     transition: transform 0.08s ease;
     user-select: none;
+}
+
+#coinButton.fever {
+    border-color: #ff9ee2;
+    background: radial-gradient(circle, #fff59d, #ff6ec7, #7b2cbf);
+    box-shadow: 0 0 45px #ff5ec4, 0 9px 0 #4a148c;
 }
 
 #coinButton:active {
@@ -182,7 +223,7 @@ h2 {
     padding: 12px 16px;
     font-weight: bold;
     cursor: pointer;
-    min-width: 150px;
+    min-width: 160px;
 }
 
 button:disabled {
@@ -270,6 +311,10 @@ footer {
 <header>
     <h1>💎 ULTIMATE CLICKER</h1>
     <p class="subtitle">Deviens le joueur le plus riche !</p>
+    <div class="top-controls">
+        <button id="soundToggle" class="pill-btn" type="button">🔊 Son : Activé</button>
+    </div>
+    <div id="feverBanner">🔥 FIÈVRE DORÉE ACTIVE : gains x2 pendant <span id="feverTimer">15</span>s !</div>
 </header>
 
 <div class="stats">
@@ -289,12 +334,16 @@ footer {
         👑 Rebirths
         <strong id="rebirths">0</strong>
     </div>
+    <div class="stat">
+        🖱️ Clics totaux
+        <strong id="totalClicks">0</strong>
+    </div>
 </div>
 
 <div class="click-zone">
     <button id="coinButton" aria-label="Cliquer pour gagner des pièces">🪙</button>
 </div>
-<p>Clique sur la pièce pour gagner des pièces !</p>
+<p>Clique sur la pièce pour gagner des pièces (et tenter d'activer la Fièvre dorée) !</p>
 
 <button id="bonusButton" type="button">✨ Coffre doré ! (+Bonus)</button>
 
@@ -339,47 +388,60 @@ footer {
 </div>
 
 <footer>
-    Ultimate Clicker - Version 3.0 🎮
+    Ultimate Clicker - Version 3.5 🎮
 </footer>
 
 <script>
 const PRICE_GROWTH = 1.65;
+const UPGRADE_COUNT = 5;
 
 const defaultGame = {
     coins: 0,
     totalClicks: 0,
+    feversTriggered: 0,
     power: 1,
     auto: 0,
     rebirths: 0,
-    clickLevels: [0, 0, 0, 0],
-    autoLevels: [0, 0, 0, 0],
-    unlockedAchievements: []
+    clickLevels: Array(UPGRADE_COUNT).fill(0),
+    autoLevels: Array(UPGRADE_COUNT).fill(0),
+    unlockedAchievements: [],
+    soundEnabled: true
 };
 
 const clickUpgrades = [
     { name: "Clic renforcé", icon: "⚡", price: 50, gain: 1 },
     { name: "Super clic", icon: "🔥", price: 300, gain: 5 },
     { name: "Mega clic", icon: "🚀", price: 1500, gain: 25 },
-    { name: "Clic divin", icon: "👑", price: 10000, gain: 150 }
+    { name: "Clic divin", icon: "👑", price: 10000, gain: 150 },
+    { name: "Clic cosmique", icon: "🌠", price: 75000, gain: 900 }
 ];
 
 const autoUpgrades = [
     { name: "Petit robot", icon: "🤖", price: 100, gain: 1 },
     { name: "Robot rapide", icon: "⚙️", price: 750, gain: 5 },
     { name: "Usine à pièces", icon: "🏭", price: 4000, gain: 25 },
-    { name: "Machine divine", icon: "🌌", price: 20000, gain: 150 }
+    { name: "Machine divine", icon: "🌌", price: 20000, gain: 150 },
+    { name: "Noyau stellaire", icon: "☀️", price: 120000, gain: 900 }
 ];
 
 const achievements = [
     { id: "click100", title: "Échauffement", desc: "Faire 100 clics", check: g => g.totalClicks >= 100 },
+    { id: "click2500", title: "Doigt en feu", desc: "Faire 2 500 clics", check: g => g.totalClicks >= 2500 },
     { id: "coins10k", title: "Poche pleine", desc: "Atteindre 10 000 pièces", check: g => g.coins >= 10000 },
     { id: "coins1m", title: "Millionnaire", desc: "Atteindre 1 000 000 pièces", check: g => g.coins >= 1000000 },
-    { id: "rebirth1", title: "Renaissance", desc: "Faire 1 Rebirth", check: g => g.rebirths >= 1 }
+    { id: "fever1", title: "Surchauffe", desc: "Activer 1 Fièvre dorée", check: g => g.feversTriggered >= 1 },
+    { id: "rebirth1", title: "Renaissance", desc: "Faire 1 Rebirth", check: g => g.rebirths >= 1 },
+    { id: "rebirth3", title: "Éternel", desc: "Faire 3 Rebirths", check: g => g.rebirths >= 3 }
 ];
 
-let buyMode = "1";
-let bonusValue = 0;
-let bonusTimeout = null;
+function normalizeLevels(arr) {
+    const base = Array(UPGRADE_COUNT).fill(0);
+    if (!Array.isArray(arr)) return base;
+    for (let i = 0; i < UPGRADE_COUNT; i++) {
+        base[i] = Number.isFinite(arr[i]) && arr[i] > 0 ? Math.floor(arr[i]) : 0;
+    }
+    return base;
+}
 
 function loadGame() {
     try {
@@ -388,8 +450,8 @@ function loadGame() {
         return {
             ...structuredClone(defaultGame),
             ...saved,
-            clickLevels: Array.isArray(saved.clickLevels) ? saved.clickLevels.slice(0, 4).concat([0,0,0,0]).slice(0, 4) : [0, 0, 0, 0],
-            autoLevels: Array.isArray(saved.autoLevels) ? saved.autoLevels.slice(0, 4).concat([0,0,0,0]).slice(0, 4) : [0, 0, 0, 0],
+            clickLevels: normalizeLevels(saved.clickLevels),
+            autoLevels: normalizeLevels(saved.autoLevels),
             unlockedAchievements: Array.isArray(saved.unlockedAchievements) ? saved.unlockedAchievements : []
         };
     } catch {
@@ -398,9 +460,43 @@ function loadGame() {
 }
 
 let game = loadGame();
+let buyMode = "1";
+let bonusValue = 0;
+let bonusTimeout = null;
+let feverSecondsLeft = 0;
+let audioCtx = null;
+
+function playTone(freq, duration = 0.08, type = "sine") {
+    if (!game.soundEnabled) return;
+    try {
+        if (!audioCtx) {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (AudioContextClass) audioCtx = new AudioContextClass();
+        }
+        if (!audioCtx) return;
+        if (audioCtx.state === "suspended") audioCtx.resume();
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+    } catch {
+        // Ignore audio errors on restricted devices
+    }
+}
+
+function feverMultiplier() {
+    return feverSecondsLeft > 0 ? 2 : 1;
+}
 
 function multiplier() {
-    return 1 + game.rebirths;
+    return (1 + game.rebirths) * feverMultiplier();
 }
 
 function format(n) {
@@ -420,22 +516,30 @@ function unitPrice(basePrice, level) {
 }
 
 function getPurchasePlan(basePrice, currentLevel, availableCoins, mode) {
-    let count = 0;
-    let totalCost = 0;
-    const limit = mode === "max" ? 500 : Number(mode);
-
-    while (count < limit) {
-        const nextCost = unitPrice(basePrice, currentLevel + count);
-        if (totalCost + nextCost > availableCoins) break;
-        totalCost += nextCost;
-        count++;
+    if (mode === "max") {
+        let count = 0;
+        let totalCost = 0;
+        while (count < 500) {
+            const nextCost = unitPrice(basePrice, currentLevel + count);
+            if (totalCost + nextCost > availableCoins) break;
+            totalCost += nextCost;
+            count++;
+        }
+        const previewCost = count > 0 ? totalCost : unitPrice(basePrice, currentLevel);
+        return { count, totalCost: previewCost, displayQty: count > 0 ? count : 1, canAfford: count > 0 };
     }
 
-    if (count === 0 && mode !== "max") {
-        totalCost = unitPrice(basePrice, currentLevel);
+    const targetQty = Number(mode);
+    let exactCost = 0;
+    for (let i = 0; i < targetQty; i++) {
+        exactCost += unitPrice(basePrice, currentLevel + i);
     }
-
-    return { count, totalCost };
+    return {
+        count: availableCoins >= exactCost ? targetQty : 0,
+        totalCost: exactCost,
+        displayQty: targetQty,
+        canAfford: availableCoins >= exactCost
+    };
 }
 
 function renderShop(items, levels, container, type) {
@@ -443,7 +547,6 @@ function renderShop(items, levels, container, type) {
 
     items.forEach((item, i) => {
         const plan = getPurchasePlan(item.price, levels[i], game.coins, buyMode);
-        const displayCount = plan.count > 0 ? plan.count : (buyMode === "max" ? 1 : Number(buyMode));
 
         const div = document.createElement("div");
         div.className = "upgrade";
@@ -452,21 +555,22 @@ function renderShop(items, levels, container, type) {
         info.innerHTML = `
             <strong>${item.icon} ${item.name}</strong><br>
             Niveau : ${levels[i]}<br>
-            +${format(item.gain * multiplier() * displayCount)} ${type === "click" ? "par clic" : "par seconde"}
+            +${format(item.gain * multiplier() * plan.displayQty)} ${type === "click" ? "par clic" : "par seconde"}
         `;
 
         const button = document.createElement("button");
         button.type = "button";
-        button.textContent = `Acheter (x${displayCount}) : ${format(plan.totalCost)}`;
-        button.disabled = plan.count === 0;
+        button.textContent = `Acheter (x${plan.displayQty}) : ${format(plan.totalCost)}`;
+        button.disabled = !plan.canAfford;
 
         button.onclick = () => {
             const freshPlan = getPurchasePlan(item.price, levels[i], game.coins, buyMode);
-            if (freshPlan.count > 0) {
+            if (freshPlan.canAfford && freshPlan.count > 0) {
                 game.coins -= freshPlan.totalCost;
                 levels[i] += freshPlan.count;
                 if (type === "click") game.power += item.gain * freshPlan.count;
                 else game.auto += item.gain * freshPlan.count;
+                playTone(520, 0.09, "triangle");
                 update();
             }
         };
@@ -476,12 +580,39 @@ function renderShop(items, levels, container, type) {
     });
 }
 
+function triggerFever(duration = 15) {
+    const wasActive = feverSecondsLeft > 0;
+    feverSecondsLeft = Math.max(feverSecondsLeft, duration);
+    if (!wasActive) {
+        game.feversTriggered++;
+        playTone(780, 0.16, "sawtooth");
+        setMessage("🔥 FIÈVRE DORÉE ! Tes gains sont doublés pendant 15 secondes !");
+    }
+    updateFeverUI();
+}
+
+function updateFeverUI() {
+    const banner = document.getElementById("feverBanner");
+    const timer = document.getElementById("feverTimer");
+    const coinBtn = document.getElementById("coinButton");
+
+    if (feverSecondsLeft > 0) {
+        banner.style.display = "block";
+        timer.textContent = feverSecondsLeft;
+        coinBtn.classList.add("fever");
+    } else {
+        banner.style.display = "none";
+        coinBtn.classList.remove("fever");
+    }
+}
+
 function checkAchievements() {
     let newlyUnlocked = false;
     achievements.forEach(ach => {
         if (!game.unlockedAchievements.includes(ach.id) && ach.check(game)) {
             game.unlockedAchievements.push(ach.id);
             newlyUnlocked = true;
+            playTone(880, 0.14, "sine");
             setMessage(`🏆 Succès débloqué : ${ach.title} !`);
         }
     });
@@ -504,19 +635,31 @@ function update() {
     document.getElementById("power").textContent = format(game.power * multiplier());
     document.getElementById("auto").textContent = format(game.auto * multiplier());
     document.getElementById("rebirths").textContent = game.rebirths;
+    document.getElementById("totalClicks").textContent = format(game.totalClicks);
 
+    const soundBtn = document.getElementById("soundToggle");
+    soundBtn.textContent = game.soundEnabled ? "🔊 Son : Activé" : "🔇 Son : Coupé";
+
+    updateFeverUI();
     renderShop(clickUpgrades, game.clickLevels, document.getElementById("clickShop"), "click");
     renderShop(autoUpgrades, game.autoLevels, document.getElementById("autoShop"), "auto");
 
     const rebirthPrice = 100000 * Math.pow(5, game.rebirths);
+    const nextMult = 1 + game.rebirths + 1;
     document.getElementById("rebirthInfo").textContent =
-        `Prix : ${format(rebirthPrice)} pièces | Multiplicateur actuel : x${multiplier()} (prochain : x${multiplier() + 1})`;
+        `Prix : ${format(rebirthPrice)} pièces | Base actuelle : x${1 + game.rebirths} (prochain : x${nextMult})`;
 
     document.getElementById("rebirthButton").disabled = game.coins < rebirthPrice;
 
     checkAchievements();
     save();
 }
+
+document.getElementById("soundToggle").onclick = () => {
+    game.soundEnabled = !game.soundEnabled;
+    if (game.soundEnabled) playTone(600, 0.08, "sine");
+    update();
+};
 
 document.querySelectorAll(".buy-mode").forEach(btn => {
     btn.onclick = () => {
@@ -531,10 +674,15 @@ document.getElementById("coinButton").onclick = function (event) {
     const gain = game.power * multiplier();
     game.coins += gain;
     game.totalClicks++;
+    playTone(feverSecondsLeft > 0 ? 660 : 420, 0.05, "sine");
+
+    if (feverSecondsLeft === 0 && Math.random() < 0.04) {
+        triggerFever(15);
+    }
 
     const text = document.createElement("div");
     text.className = "clickText";
-    text.textContent = "+" + format(gain);
+    text.textContent = (feverSecondsLeft > 0 ? "🔥 +" : "+") + format(gain);
     text.style.left = (event.clientX || window.innerWidth / 2) + "px";
     text.style.top = (event.clientY || window.innerHeight / 2) + "px";
 
@@ -563,7 +711,12 @@ bonusButton.onclick = () => {
     game.coins += bonusValue;
     bonusButton.style.display = "none";
     clearTimeout(bonusTimeout);
+    playTone(740, 0.12, "triangle");
     setMessage(`✨ Coffre doré récupéré : +${format(bonusValue)} pièces !`);
+
+    if (Math.random() < 0.45) {
+        triggerFever(15);
+    }
     update();
 };
 
@@ -574,10 +727,12 @@ document.getElementById("rebirthButton").onclick = function () {
             game.coins = 0;
             game.power = 1;
             game.auto = 0;
-            game.clickLevels = [0, 0, 0, 0];
-            game.autoLevels = [0, 0, 0, 0];
+            game.clickLevels = Array(UPGRADE_COUNT).fill(0);
+            game.autoLevels = Array(UPGRADE_COUNT).fill(0);
             game.rebirths++;
-            setMessage(`🌟 Rebirth réussi ! Multiplicateur maintenant à x${multiplier()} !`);
+            feverSecondsLeft = 0;
+            playTone(990, 0.22, "triangle");
+            setMessage(`🌟 Rebirth réussi ! Multiplicateur de base maintenant à x${1 + game.rebirths} !`);
             update();
         }
     }
@@ -585,6 +740,7 @@ document.getElementById("rebirthButton").onclick = function () {
 
 document.getElementById("resetButton").onclick = function () {
     if (confirm("Effacer toute ta progression, y compris les rebirths et succès ?")) {
+        feverSecondsLeft = 0;
         game = structuredClone(defaultGame);
         setMessage("Sauvegarde réinitialisée.");
         update();
@@ -598,6 +754,16 @@ setInterval(() => {
         update();
     }
 }, 100);
+
+setInterval(() => {
+    if (feverSecondsLeft > 0) {
+        feverSecondsLeft--;
+        updateFeverUI();
+        if (feverSecondsLeft === 0) {
+            update();
+        }
+    }
+}, 1000);
 
 setInterval(spawnGoldenChest, 25000);
 
