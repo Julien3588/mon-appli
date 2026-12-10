@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ultimate Clicker</title>
+<title>Ultimate Clicker v3.0</title>
 
 <style>
 * { box-sizing: border-box; }
@@ -12,14 +11,14 @@
 body {
     margin: 0;
     font-family: Arial, sans-serif;
-    background: linear-gradient(135deg,#101329,#182c55,#25164b);
-    color: white;
+    background: linear-gradient(135deg, #101329, #182c55, #25164b);
+    color: #ffffff;
     text-align: center;
     min-height: 100vh;
 }
 
 header {
-    padding: 25px 10px;
+    padding: 22px 12px;
     background: #10152b;
     border-bottom: 2px solid #6655ff;
 }
@@ -31,29 +30,38 @@ h1 {
     text-shadow: 0 0 15px #ffae00;
 }
 
-.subtitle { color: #aab8e9; }
+.subtitle {
+    margin: 6px 0 0;
+    color: #aab8e9;
+}
 
 .stats {
     display: flex;
     justify-content: center;
     gap: 12px;
     flex-wrap: wrap;
-    margin: 25px 10px;
+    margin: 22px 10px;
 }
 
 .stat {
     background: #222e52;
     border: 1px solid #5266a5;
     border-radius: 15px;
-    padding: 15px;
-    min-width: 135px;
+    padding: 14px 18px;
+    min-width: 140px;
 }
 
 .stat strong {
     display: block;
     color: #ffd447;
-    font-size: 23px;
-    margin-top: 7px;
+    font-size: 22px;
+    margin-top: 6px;
+}
+
+.click-zone {
+    position: relative;
+    display: inline-block;
+    margin: 8px 0 18px;
 }
 
 #coinButton {
@@ -61,15 +69,39 @@ h1 {
     height: 190px;
     border-radius: 50%;
     border: 7px solid #ffe58a;
-    background: radial-gradient(circle,#fff07a,#ffad00,#e66a00);
-    box-shadow: 0 0 35px #ffae00,0 9px 0 #984500;
-    font-size: 65px;
+    background: radial-gradient(circle, #fff07a, #ffad00, #e66a00);
+    box-shadow: 0 0 35px #ffae00, 0 9px 0 #984500;
+    font-size: 68px;
     cursor: pointer;
-    transition: transform .1s;
+    transition: transform 0.08s ease;
+    user-select: none;
 }
 
 #coinButton:active {
-    transform: scale(.90);
+    transform: scale(0.91);
+}
+
+#bonusButton {
+    display: none;
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 20;
+    background: linear-gradient(135deg, #ffe55c, #ff8800);
+    color: #16182c;
+    border: 3px solid #fff6b3;
+    border-radius: 999px;
+    padding: 14px 20px;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 0 22px rgba(255, 200, 40, 0.85);
+    animation: pulse 1s infinite alternate;
+}
+
+@keyframes pulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.07); }
 }
 
 .clickText {
@@ -77,21 +109,48 @@ h1 {
     pointer-events: none;
     color: #ffe15a;
     font-weight: bold;
-    font-size: 24px;
-    animation: floatUp .8s forwards;
-    z-index: 10;
+    font-size: 22px;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
+    animation: floatUp 0.8s ease-out forwards;
+    z-index: 15;
 }
 
 @keyframes floatUp {
-    to { transform: translateY(-90px); opacity: 0; }
+    to { transform: translateY(-85px); opacity: 0; }
 }
 
-h2 { color: #ffd447; }
+h2 {
+    color: #ffd447;
+    margin-top: 0;
+}
 
 .container {
-    max-width: 900px;
-    margin: 30px auto;
-    padding: 15px;
+    max-width: 920px;
+    margin: 24px auto;
+    padding: 12px;
+}
+
+.buy-bar {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.buy-mode {
+    background: #222e52;
+    color: #dce5ff;
+    border: 1px solid #5266a5;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.buy-mode.active {
+    background: #6655ff;
+    border-color: #b7adff;
+    color: #ffffff;
 }
 
 .shop {
@@ -99,73 +158,109 @@ h2 { color: #ffd447; }
     border: 1px solid #5266a5;
     border-radius: 20px;
     padding: 20px;
-    margin: 20px 0;
+    margin: 18px 0;
 }
 
 .upgrade {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     background: #293966;
     border: 1px solid #536cb0;
     border-radius: 13px;
-    padding: 15px;
-    margin: 12px 0;
+    padding: 14px 16px;
+    margin: 10px 0;
     text-align: left;
 }
 
 .upgrade button, .rebirthButton {
-    background: linear-gradient(135deg,#7458ff,#4932c9);
-    color: white;
+    background: linear-gradient(135deg, #7458ff, #4932c9);
+    color: #ffffff;
     border: none;
     border-radius: 10px;
-    padding: 13px;
+    padding: 12px 16px;
     font-weight: bold;
     cursor: pointer;
+    min-width: 150px;
 }
 
 button:disabled {
-    opacity: .4;
+    opacity: 0.4;
     cursor: not-allowed;
 }
 
 .upgrade button:hover:not(:disabled),
-.rebirthButton:hover:not(:disabled) {
-    filter: brightness(1.3);
+.rebirthButton:hover:not(:disabled),
+.buy-mode:hover {
+    filter: brightness(1.18);
 }
 
 .rebirth {
-    background: linear-gradient(135deg,#44215f,#251947);
+    background: linear-gradient(135deg, #44215f, #251947);
     border: 2px solid #c17aff;
     border-radius: 20px;
-    padding: 25px;
-    margin: 25px 0;
+    padding: 24px;
+    margin: 22px 0;
 }
 
 .rebirthButton {
-    background: linear-gradient(135deg,#ff9c32,#d64dff);
-    font-size: 18px;
+    background: linear-gradient(135deg, #ff9c32, #d64dff);
+    font-size: 17px;
 }
 
-footer {
-    color: #8290b9;
-    padding: 25px;
+.achievements {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.badge {
+    background: #222e52;
+    border: 1px solid #485b96;
+    border-radius: 12px;
+    padding: 12px;
+    text-align: left;
+    opacity: 0.5;
+}
+
+.badge.unlocked {
+    border-color: #ffd447;
+    background: #2d3b6b;
+    opacity: 1;
+}
+
+#message {
+    min-height: 24px;
+    font-weight: bold;
+    color: #9effb8;
+    margin: 16px 0;
 }
 
 .reset {
     background: #a52e45;
-    color: white;
+    color: #ffffff;
     border: 0;
-    padding: 12px;
+    padding: 12px 18px;
     border-radius: 10px;
     cursor: pointer;
+    font-weight: bold;
 }
 
-@media(max-width:500px) {
+footer {
+    color: #8290b9;
+    padding: 24px;
+}
+
+@media (max-width: 540px) {
     h1 { font-size: 25px; }
-    .upgrade { font-size: 13px; }
-    .upgrade button { font-size: 12px; }
+    .upgrade {
+        flex-direction: column;
+        align-items: stretch;
+        font-size: 14px;
+    }
+    .upgrade button { width: 100%; }
 }
 </style>
 </head>
@@ -196,10 +291,20 @@ footer {
     </div>
 </div>
 
-<button id="coinButton">🪙</button>
-<p>Clique sur la pièce pour gagner de l'argent !</p>
+<div class="click-zone">
+    <button id="coinButton" aria-label="Cliquer pour gagner des pièces">🪙</button>
+</div>
+<p>Clique sur la pièce pour gagner des pièces !</p>
+
+<button id="bonusButton" type="button">✨ Coffre doré ! (+Bonus)</button>
 
 <div class="container">
+
+    <div class="buy-bar">
+        <button class="buy-mode active" data-qty="1">Acheter x1</button>
+        <button class="buy-mode" data-qty="10">Acheter x10</button>
+        <button class="buy-mode" data-qty="max">Max</button>
+    </div>
 
     <div class="shop">
         <h2>🛒 BOUTIQUE DE CLICS</h2>
@@ -215,55 +320,84 @@ footer {
         <h2>🌟 REBIRTH</h2>
         <p>Recommence à zéro et gagne un multiplicateur permanent !</p>
         <p id="rebirthInfo">Prix : 100 000 pièces</p>
-        <button class="rebirthButton" id="rebirthButton">
+        <button class="rebirthButton" id="rebirthButton" type="button">
             🌟 FAIRE UN REBIRTH
         </button>
     </div>
 
+    <div class="shop">
+        <h2>🏆 SUCCÈS</h2>
+        <div id="achievementsList" class="achievements"></div>
+    </div>
+
     <p id="message">Bonne chance !</p>
 
-    <button class="reset" id="resetButton">
+    <button class="reset" id="resetButton" type="button">
         Réinitialiser la sauvegarde
     </button>
 
 </div>
 
 <footer>
-    Ultimate Clicker - Version 2.0 🎮
+    Ultimate Clicker - Version 3.0 🎮
 </footer>
 
 <script>
+const PRICE_GROWTH = 1.65;
+
 const defaultGame = {
     coins: 0,
+    totalClicks: 0,
     power: 1,
     auto: 0,
     rebirths: 0,
-    clickLevels: [0,0,0,0],
-    autoLevels: [0,0,0,0]
+    clickLevels: [0, 0, 0, 0],
+    autoLevels: [0, 0, 0, 0],
+    unlockedAchievements: []
 };
 
-let game;
-
-try {
-    const saved = JSON.parse(localStorage.getItem("ultimateClicker"));
-    game = saved ? {...defaultGame,...saved} : {...defaultGame};
-} catch {
-    game = {...defaultGame};
-}
-
 const clickUpgrades = [
-    {name:"Clic renforcé", icon:"⚡", price:50, gain:1},
-    {name:"Super clic", icon:"🔥", price:300, gain:5},
-    {name:"Mega clic", icon:"🚀", price:1500, gain:25},
-    {name:"Clic divin", icon:"👑", price:10000, gain:150}
+    { name: "Clic renforcé", icon: "⚡", price: 50, gain: 1 },
+    { name: "Super clic", icon: "🔥", price: 300, gain: 5 },
+    { name: "Mega clic", icon: "🚀", price: 1500, gain: 25 },
+    { name: "Clic divin", icon: "👑", price: 10000, gain: 150 }
 ];
 
 const autoUpgrades = [
-    {name:"Petit robot", icon:"🤖", price:100, gain:1},
-    {name:"Robot rapide", icon:"⚙️", price:750, gain:5},
-    {name:"Usine à pièces", icon:"🏭", price:4000, gain:25},
-    {name:"Machine divine", icon:"🌌", price:20000, gain:150}
+    { name: "Petit robot", icon: "🤖", price: 100, gain: 1 },
+    { name: "Robot rapide", icon: "⚙️", price: 750, gain: 5 },
+    { name: "Usine à pièces", icon: "🏭", price: 4000, gain: 25 },
+    { name: "Machine divine", icon: "🌌", price: 20000, gain: 150 }
 ];
+
+const achievements = [
+    { id: "click100", title: "Échauffement", desc: "Faire 100 clics", check: g => g.totalClicks >= 100 },
+    { id: "coins10k", title: "Poche pleine", desc: "Atteindre 10 000 pièces", check: g => g.coins >= 10000 },
+    { id: "coins1m", title: "Millionnaire", desc: "Atteindre 1 000 000 pièces", check: g => g.coins >= 1000000 },
+    { id: "rebirth1", title: "Renaissance", desc: "Faire 1 Rebirth", check: g => g.rebirths >= 1 }
+];
+
+let buyMode = "1";
+let bonusValue = 0;
+let bonusTimeout = null;
+
+function loadGame() {
+    try {
+        const saved = JSON.parse(localStorage.getItem("ultimateClicker"));
+        if (!saved) return structuredClone(defaultGame);
+        return {
+            ...structuredClone(defaultGame),
+            ...saved,
+            clickLevels: Array.isArray(saved.clickLevels) ? saved.clickLevels.slice(0, 4).concat([0,0,0,0]).slice(0, 4) : [0, 0, 0, 0],
+            autoLevels: Array.isArray(saved.autoLevels) ? saved.autoLevels.slice(0, 4).concat([0,0,0,0]).slice(0, 4) : [0, 0, 0, 0],
+            unlockedAchievements: Array.isArray(saved.unlockedAchievements) ? saved.unlockedAchievements : []
+        };
+    } catch {
+        return structuredClone(defaultGame);
+    }
+}
+
+let game = loadGame();
 
 function multiplier() {
     return 1 + game.rebirths;
@@ -273,15 +407,43 @@ function format(n) {
     return Math.floor(n).toLocaleString("fr-FR");
 }
 
+function setMessage(text) {
+    document.getElementById("message").textContent = text;
+}
+
 function save() {
-    localStorage.setItem("ultimateClicker",JSON.stringify(game));
+    localStorage.setItem("ultimateClicker", JSON.stringify(game));
+}
+
+function unitPrice(basePrice, level) {
+    return Math.floor(basePrice * Math.pow(PRICE_GROWTH, level));
+}
+
+function getPurchasePlan(basePrice, currentLevel, availableCoins, mode) {
+    let count = 0;
+    let totalCost = 0;
+    const limit = mode === "max" ? 500 : Number(mode);
+
+    while (count < limit) {
+        const nextCost = unitPrice(basePrice, currentLevel + count);
+        if (totalCost + nextCost > availableCoins) break;
+        totalCost += nextCost;
+        count++;
+    }
+
+    if (count === 0 && mode !== "max") {
+        totalCost = unitPrice(basePrice, currentLevel);
+    }
+
+    return { count, totalCost };
 }
 
 function renderShop(items, levels, container, type) {
     container.innerHTML = "";
 
-    items.forEach((item,i) => {
-        const price = Math.floor(item.price * Math.pow(1.65,levels[i]));
+    items.forEach((item, i) => {
+        const plan = getPurchasePlan(item.price, levels[i], game.coins, buyMode);
+        const displayCount = plan.count > 0 ? plan.count : (buyMode === "max" ? 1 : Number(buyMode));
 
         const div = document.createElement("div");
         div.className = "upgrade";
@@ -290,26 +452,51 @@ function renderShop(items, levels, container, type) {
         info.innerHTML = `
             <strong>${item.icon} ${item.name}</strong><br>
             Niveau : ${levels[i]}<br>
-            +${item.gain * multiplier()} ${type === "click" ? "par clic" : "par seconde"}
+            +${format(item.gain * multiplier() * displayCount)} ${type === "click" ? "par clic" : "par seconde"}
         `;
 
         const button = document.createElement("button");
-        button.textContent = "Acheter : " + format(price);
-        button.disabled = game.coins < price;
+        button.type = "button";
+        button.textContent = `Acheter (x${displayCount}) : ${format(plan.totalCost)}`;
+        button.disabled = plan.count === 0;
 
         button.onclick = () => {
-            if(game.coins >= price) {
-                game.coins -= price;
-                levels[i]++;
-                if(type === "click") game.power += item.gain;
-                else game.auto += item.gain;
+            const freshPlan = getPurchasePlan(item.price, levels[i], game.coins, buyMode);
+            if (freshPlan.count > 0) {
+                game.coins -= freshPlan.totalCost;
+                levels[i] += freshPlan.count;
+                if (type === "click") game.power += item.gain * freshPlan.count;
+                else game.auto += item.gain * freshPlan.count;
                 update();
             }
         };
 
-        div.append(info,button);
+        div.append(info, button);
         container.appendChild(div);
     });
+}
+
+function checkAchievements() {
+    let newlyUnlocked = false;
+    achievements.forEach(ach => {
+        if (!game.unlockedAchievements.includes(ach.id) && ach.check(game)) {
+            game.unlockedAchievements.push(ach.id);
+            newlyUnlocked = true;
+            setMessage(`🏆 Succès débloqué : ${ach.title} !`);
+        }
+    });
+
+    const list = document.getElementById("achievementsList");
+    list.innerHTML = "";
+    achievements.forEach(ach => {
+        const unlocked = game.unlockedAchievements.includes(ach.id);
+        const card = document.createElement("div");
+        card.className = "badge" + (unlocked ? " unlocked" : "");
+        card.innerHTML = `<strong>${unlocked ? "✅" : "🔒"} ${ach.title}</strong><br><small>${ach.desc}</small>`;
+        list.appendChild(card);
+    });
+
+    if (newlyUnlocked) save();
 }
 
 function update() {
@@ -318,71 +505,101 @@ function update() {
     document.getElementById("auto").textContent = format(game.auto * multiplier());
     document.getElementById("rebirths").textContent = game.rebirths;
 
-    renderShop(clickUpgrades,game.clickLevels,
-        document.getElementById("clickShop"),"click");
+    renderShop(clickUpgrades, game.clickLevels, document.getElementById("clickShop"), "click");
+    renderShop(autoUpgrades, game.autoLevels, document.getElementById("autoShop"), "auto");
 
-    renderShop(autoUpgrades,game.autoLevels,
-        document.getElementById("autoShop"),"auto");
-
-    const rebirthPrice = 100000 * Math.pow(5,game.rebirths);
-
+    const rebirthPrice = 100000 * Math.pow(5, game.rebirths);
     document.getElementById("rebirthInfo").textContent =
-        "Prix : " + format(rebirthPrice) + " pièces | Multiplicateur : x" + multiplier();
+        `Prix : ${format(rebirthPrice)} pièces | Multiplicateur actuel : x${multiplier()} (prochain : x${multiplier() + 1})`;
 
-    document.getElementById("rebirthButton").disabled =
-        game.coins < rebirthPrice;
+    document.getElementById("rebirthButton").disabled = game.coins < rebirthPrice;
 
+    checkAchievements();
     save();
 }
 
-document.getElementById("coinButton").onclick = function(event) {
+document.querySelectorAll(".buy-mode").forEach(btn => {
+    btn.onclick = () => {
+        buyMode = btn.dataset.qty;
+        document.querySelectorAll(".buy-mode").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        update();
+    };
+});
+
+document.getElementById("coinButton").onclick = function (event) {
     const gain = game.power * multiplier();
     game.coins += gain;
+    game.totalClicks++;
 
     const text = document.createElement("div");
     text.className = "clickText";
     text.textContent = "+" + format(gain);
-
-    text.style.left = event.clientX + "px";
-    text.style.top = event.clientY + "px";
+    text.style.left = (event.clientX || window.innerWidth / 2) + "px";
+    text.style.top = (event.clientY || window.innerHeight / 2) + "px";
 
     document.body.appendChild(text);
-    setTimeout(() => text.remove(),800);
+    setTimeout(() => text.remove(), 800);
 
     update();
 };
 
-document.getElementById("rebirthButton").onclick = function() {
-    const price = 100000 * Math.pow(5,game.rebirths);
+const bonusButton = document.getElementById("bonusButton");
 
-    if(game.coins >= price) {
-        if(confirm("Faire un rebirth ? Tu vas perdre tes pièces et tes améliorations !")) {
+function spawnGoldenChest() {
+    if (bonusButton.style.display === "block") return;
+    const baseGain = Math.max(25, game.auto * multiplier() * 15, game.power * multiplier() * 20);
+    bonusValue = Math.floor(baseGain);
+    bonusButton.textContent = `✨ Coffre doré ! (+${format(bonusValue)})`;
+    bonusButton.style.display = "block";
+
+    clearTimeout(bonusTimeout);
+    bonusTimeout = setTimeout(() => {
+        bonusButton.style.display = "none";
+    }, 10000);
+}
+
+bonusButton.onclick = () => {
+    game.coins += bonusValue;
+    bonusButton.style.display = "none";
+    clearTimeout(bonusTimeout);
+    setMessage(`✨ Coffre doré récupéré : +${format(bonusValue)} pièces !`);
+    update();
+};
+
+document.getElementById("rebirthButton").onclick = function () {
+    const price = 100000 * Math.pow(5, game.rebirths);
+    if (game.coins >= price) {
+        if (confirm("Faire un rebirth ? Tu vas perdre tes pièces et tes améliorations, mais garder ton multiplicateur et tes succès.")) {
             game.coins = 0;
             game.power = 1;
             game.auto = 0;
-            game.clickLevels = [0,0,0,0];
-            game.autoLevels = [0,0,0,0];
+            game.clickLevels = [0, 0, 0, 0];
+            game.autoLevels = [0, 0, 0, 0];
             game.rebirths++;
-            document.getElementById("message").textContent =
-                "🌟 Rebirth réussi ! Tu es plus puissant !";
+            setMessage(`🌟 Rebirth réussi ! Multiplicateur maintenant à x${multiplier()} !`);
             update();
         }
     }
 };
 
-document.getElementById("resetButton").onclick = function() {
-    if(confirm("Effacer toute ta progression ?")) {
-        game = {...defaultGame};
-        game.clickLevels = [0,0,0,0];
-        game.autoLevels = [0,0,0,0];
+document.getElementById("resetButton").onclick = function () {
+    if (confirm("Effacer toute ta progression, y compris les rebirths et succès ?")) {
+        game = structuredClone(defaultGame);
+        setMessage("Sauvegarde réinitialisée.");
         update();
     }
 };
 
 setInterval(() => {
-    game.coins += game.auto * multiplier();
-    update();
-},1000);
+    const passiveGain = (game.auto * multiplier()) / 10;
+    if (passiveGain > 0) {
+        game.coins += passiveGain;
+        update();
+    }
+}, 100);
+
+setInterval(spawnGoldenChest, 25000);
 
 update();
 </script>
