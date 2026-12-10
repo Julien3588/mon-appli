@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ultimate Clicker v3.5</title>
+<title>Ultimate Clicker v4.0</title>
 
 <style>
 * { box-sizing: border-box; }
@@ -11,16 +11,17 @@
 body {
     margin: 0;
     font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #101329, #182c55, #25164b);
+    background: var(--bg-gradient, linear-gradient(135deg, #101329, #182c55, #25164b));
     color: #ffffff;
     text-align: center;
     min-height: 100vh;
+    transition: background 0.5s ease;
 }
 
 header {
     padding: 22px 12px;
-    background: #10152b;
-    border-bottom: 2px solid #6655ff;
+    background: rgba(16, 21, 43, 0.9);
+    border-bottom: 2px solid var(--accent, #6655ff);
 }
 
 h1 {
@@ -46,7 +47,7 @@ h1 {
 .pill-btn {
     background: #222e52;
     color: #ffffff;
-    border: 1px solid #6655ff;
+    border: 1px solid var(--accent, #6655ff);
     border-radius: 999px;
     padding: 7px 14px;
     font-size: 13px;
@@ -70,20 +71,53 @@ h1 {
     box-shadow: 0 0 20px rgba(255, 140, 0, 0.65);
 }
 
+.level-box {
+    max-width: 640px;
+    margin: 18px auto 0;
+    padding: 12px 16px;
+    background: rgba(24, 36, 67, 0.88);
+    border: 1px solid #5266a5;
+    border-radius: 14px;
+}
+
+.level-header {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    margin-bottom: 8px;
+    font-size: 15px;
+}
+
+.xp-bar {
+    width: 100%;
+    height: 14px;
+    background: #10172e;
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid #40538c;
+}
+
+.xp-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #38ef7d, #ffd447);
+    transition: width 0.2s ease;
+}
+
 .stats {
     display: flex;
     justify-content: center;
     gap: 12px;
     flex-wrap: wrap;
-    margin: 22px 10px;
+    margin: 20px 10px;
 }
 
 .stat {
-    background: #222e52;
+    background: rgba(34, 46, 82, 0.92);
     border: 1px solid #5266a5;
     border-radius: 15px;
     padding: 14px 18px;
-    min-width: 140px;
+    min-width: 135px;
 }
 
 .stat strong {
@@ -108,7 +142,7 @@ h1 {
     box-shadow: 0 0 35px #ffae00, 0 9px 0 #984500;
     font-size: 68px;
     cursor: pointer;
-    transition: transform 0.08s ease;
+    transition: transform 0.08s ease, background 0.3s ease;
     user-select: none;
 }
 
@@ -189,17 +223,55 @@ h2 {
 }
 
 .buy-mode.active {
-    background: #6655ff;
+    background: var(--accent, #6655ff);
     border-color: #b7adff;
     color: #ffffff;
 }
 
 .shop {
-    background: #182443;
+    background: rgba(24, 36, 67, 0.9);
     border: 1px solid #5266a5;
     border-radius: 20px;
     padding: 20px;
     margin: 18px 0;
+}
+
+.worlds-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.world-card {
+    background: #222e52;
+    border: 2px solid #4c62a3;
+    border-radius: 14px;
+    padding: 14px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.world-card.active-world {
+    border-color: #ffd447;
+    box-shadow: 0 0 14px rgba(255, 212, 71, 0.35);
+}
+
+.world-card button {
+    background: linear-gradient(135deg, #7458ff, #4932c9);
+    color: #ffffff;
+    border: none;
+    border-radius: 9px;
+    padding: 9px 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.world-card button.equipped {
+    background: #2b7a4b;
 }
 
 .upgrade {
@@ -233,6 +305,7 @@ button:disabled {
 
 .upgrade button:hover:not(:disabled),
 .rebirthButton:hover:not(:disabled),
+.world-card button:hover:not(:disabled),
 .buy-mode:hover {
     filter: brightness(1.18);
 }
@@ -309,13 +382,23 @@ footer {
 <body>
 
 <header>
-    <h1>💎 ULTIMATE CLICKER (V6)</h1>
-    <p class="subtitle">Deviens le joueur le plus riche !</p>
+    <h1 id="gameTitle">💎 ULTIMATE CLICKER</h1>
+    <p class="subtitle" id="worldSubtitle">Monde actif : Vallée Dorée (x1)</p>
     <div class="top-controls">
         <button id="soundToggle" class="pill-btn" type="button">🔊 Son : Activé</button>
     </div>
     <div id="feverBanner">🔥 FIÈVRE DORÉE ACTIVE : gains x2 pendant <span id="feverTimer">15</span>s !</div>
 </header>
+
+<div class="level-box">
+    <div class="level-header">
+        <span>⭐ Niveau <span id="playerLevel">1</span> (+<span id="levelBonusPct">0</span>% gains)</span>
+        <span>XP : <span id="xpCurrent">0</span> / <span id="xpNeeded">50</span></span>
+    </div>
+    <div class="xp-bar">
+        <div id="xpFill" class="xp-fill"></div>
+    </div>
+</div>
 
 <div class="stats">
     <div class="stat">
@@ -343,11 +426,16 @@ footer {
 <div class="click-zone">
     <button id="coinButton" aria-label="Cliquer pour gagner des pièces">🪙</button>
 </div>
-<p>Clique sur la pièce pour gagner des pièces (et tenter d'activer la Fièvre dorée) !</p>
+<p>Clique sur la pièce pour gagner des pièces et de l'XP (et tenter d'activer la Fièvre dorée) !</p>
 
 <button id="bonusButton" type="button">✨ Coffre doré ! (+Bonus)</button>
 
 <div class="container">
+
+    <div class="shop">
+        <h2>🌍 MONDES</h2>
+        <div id="worldsList" class="worlds-grid"></div>
+    </div>
 
     <div class="buy-bar">
         <button class="buy-mode active" data-qty="1">Acheter x1</button>
@@ -388,12 +476,51 @@ footer {
 </div>
 
 <footer>
-    Ultimate Clicker - Version 3.5 🎮
+    Ultimate Clicker - Version 4.0 🎮
 </footer>
 
 <script>
 const PRICE_GROWTH = 1.65;
 const UPGRADE_COUNT = 5;
+
+const worlds = [
+    {
+        id: "valley",
+        name: "Vallée Dorée",
+        icon: "🪙",
+        unlockCost: 0,
+        mult: 1,
+        bg: "linear-gradient(135deg, #101329, #182c55, #25164b)",
+        accent: "#6655ff"
+    },
+    {
+        id: "forest",
+        name: "Forêt Émeraude",
+        icon: "🌿",
+        unlockCost: 15000,
+        mult: 2,
+        bg: "linear-gradient(135deg, #0b241b, #14452f, #1d3557)",
+        accent: "#2ecc71"
+    },
+    {
+        id: "volcano",
+        name: "Volcan Magmatique",
+        icon: "🌋",
+        unlockCost: 250000,
+        mult: 4,
+        bg: "linear-gradient(135deg, #2b0d0d, #5c1914, #2e1138)",
+        accent: "#ff5722"
+    },
+    {
+        id: "galaxy",
+        name: "Galaxie Astrale",
+        icon: "🪐",
+        unlockCost: 5000000,
+        mult: 8,
+        bg: "linear-gradient(135deg, #09071a, #1d1147, #0b2a4a)",
+        accent: "#d64dff"
+    }
+];
 
 const defaultGame = {
     coins: 0,
@@ -402,6 +529,10 @@ const defaultGame = {
     power: 1,
     auto: 0,
     rebirths: 0,
+    level: 1,
+    xp: 0,
+    currentWorld: "valley",
+    unlockedWorlds: ["valley"],
     clickLevels: Array(UPGRADE_COUNT).fill(0),
     autoLevels: Array(UPGRADE_COUNT).fill(0),
     unlockedAchievements: [],
@@ -429,6 +560,9 @@ const achievements = [
     { id: "click2500", title: "Doigt en feu", desc: "Faire 2 500 clics", check: g => g.totalClicks >= 2500 },
     { id: "coins10k", title: "Poche pleine", desc: "Atteindre 10 000 pièces", check: g => g.coins >= 10000 },
     { id: "coins1m", title: "Millionnaire", desc: "Atteindre 1 000 000 pièces", check: g => g.coins >= 1000000 },
+    { id: "level5", title: "Apprenti", desc: "Atteindre le niveau 5", check: g => g.level >= 5 },
+    { id: "world2", title: "Explorateur", desc: "Débloquer un 2e monde", check: g => g.unlockedWorlds.length >= 2 },
+    { id: "world4", title: "Maître des Mondes", desc: "Débloquer tous les mondes", check: g => g.unlockedWorlds.length >= worlds.length },
     { id: "fever1", title: "Surchauffe", desc: "Activer 1 Fièvre dorée", check: g => g.feversTriggered >= 1 },
     { id: "rebirth1", title: "Renaissance", desc: "Faire 1 Rebirth", check: g => g.rebirths >= 1 },
     { id: "rebirth3", title: "Éternel", desc: "Faire 3 Rebirths", check: g => g.rebirths >= 3 }
@@ -445,11 +579,25 @@ function normalizeLevels(arr) {
 
 function loadGame() {
     try {
-        const saved = JSON.parse(localStorage.getItem("ultimateClicker"));
+        const saved = JSON.parse(localStorage.getItem("ultimateClicker_v4"));
         if (!saved) return structuredClone(defaultGame);
+        const validIds = worlds.map(w => w.id);
+        const unlockedWorlds = Array.isArray(saved.unlockedWorlds)
+            ? [...new Set(saved.unlockedWorlds.filter(id => validIds.includes(id)))]
+            : ["valley"];
+        if (!unlockedWorlds.includes("valley")) unlockedWorlds.unshift("valley");
+
+        const currentWorld = validIds.includes(saved.currentWorld) && unlockedWorlds.includes(saved.currentWorld)
+            ? saved.currentWorld
+            : "valley";
+
         return {
             ...structuredClone(defaultGame),
             ...saved,
+            level: Number.isFinite(saved.level) && saved.level >= 1 ? Math.floor(saved.level) : 1,
+            xp: Number.isFinite(saved.xp) && saved.xp >= 0 ? saved.xp : 0,
+            currentWorld,
+            unlockedWorlds,
             clickLevels: normalizeLevels(saved.clickLevels),
             autoLevels: normalizeLevels(saved.autoLevels),
             unlockedAchievements: Array.isArray(saved.unlockedAchievements) ? saved.unlockedAchievements : []
@@ -465,6 +613,37 @@ let bonusValue = 0;
 let bonusTimeout = null;
 let feverSecondsLeft = 0;
 let audioCtx = null;
+
+function getActiveWorld() {
+    return worlds.find(w => w.id === game.currentWorld) || worlds[0];
+}
+
+function xpNeededForLevel(level) {
+    return Math.floor(50 * Math.pow(1.35, level - 1));
+}
+
+function levelMultiplier() {
+    return 1 + (game.level - 1) * 0.05;
+}
+
+function addXP(amount) {
+    if (amount <= 0) return;
+    game.xp += amount;
+    let leveledUp = false;
+
+    while (game.xp >= xpNeededForLevel(game.level)) {
+        game.xp -= xpNeededForLevel(game.level);
+        game.level++;
+        const levelReward = 100 * game.level * getActiveWorld().mult;
+        game.coins += levelReward;
+        leveledUp = true;
+    }
+
+    if (leveledUp) {
+        playTone(820, 0.18, "triangle");
+        setMessage(`⭐ Niveau ${game.level} atteint ! Bonus +5% permanent et pièces offertes !`);
+    }
+}
 
 function playTone(freq, duration = 0.08, type = "sine") {
     if (!game.soundEnabled) return;
@@ -496,7 +675,7 @@ function feverMultiplier() {
 }
 
 function multiplier() {
-    return (1 + game.rebirths) * feverMultiplier();
+    return (1 + game.rebirths) * feverMultiplier() * getActiveWorld().mult * levelMultiplier();
 }
 
 function format(n) {
@@ -508,7 +687,7 @@ function setMessage(text) {
 }
 
 function save() {
-    localStorage.setItem("ultimateClicker", JSON.stringify(game));
+    localStorage.setItem("ultimateClicker_v4", JSON.stringify(game));
 }
 
 function unitPrice(basePrice, level) {
@@ -540,6 +719,70 @@ function getPurchasePlan(basePrice, currentLevel, availableCoins, mode) {
         displayQty: targetQty,
         canAfford: availableCoins >= exactCost
     };
+}
+
+function applyWorldTheme() {
+    const world = getActiveWorld();
+    document.body.style.setProperty("--bg-gradient", world.bg);
+    document.body.style.setProperty("--accent", world.accent);
+    document.getElementById("worldSubtitle").textContent = `Monde actif : ${world.name} (x${world.mult})`;
+    if (!feverSecondsLeft) {
+        document.getElementById("coinButton").textContent = world.icon;
+    }
+}
+
+function renderWorlds() {
+    const container = document.getElementById("worldsList");
+    container.innerHTML = "";
+
+    worlds.forEach(w => {
+        const unlocked = game.unlockedWorlds.includes(w.id);
+        const isCurrent = game.currentWorld === w.id;
+
+        const card = document.createElement("div");
+        card.className = "world-card" + (isCurrent ? " active-world" : "");
+
+        card.innerHTML = `
+            <div>
+                <strong>${w.icon} ${w.name}</strong><br>
+                <small>Multiplicateur : x${w.mult}</small><br>
+                <small>${unlocked ? "Débloqué" : "Prix : " + format(w.unlockCost) + " 🪙"}</small>
+            </div>
+        `;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+
+        if (isCurrent) {
+            btn.textContent = "✓ Monde actif";
+            btn.className = "equipped";
+            btn.disabled = true;
+        } else if (unlocked) {
+            btn.textContent = "Voyager";
+            btn.onclick = () => {
+                game.currentWorld = w.id;
+                playTone(580, 0.1, "sine");
+                setMessage(`🌍 Tu es maintenant dans : ${w.name} (gains x${w.mult}) !`);
+                update();
+            };
+        } else {
+            btn.textContent = `Débloquer (${format(w.unlockCost)})`;
+            btn.disabled = game.coins < w.unlockCost;
+            btn.onclick = () => {
+                if (game.coins >= w.unlockCost && !game.unlockedWorlds.includes(w.id)) {
+                    game.coins -= w.unlockCost;
+                    game.unlockedWorlds.push(w.id);
+                    game.currentWorld = w.id;
+                    playTone(760, 0.18, "triangle");
+                    setMessage(`🎉 Nouveau monde débloqué : ${w.name} !`);
+                    update();
+                }
+            };
+        }
+
+        card.appendChild(btn);
+        container.appendChild(card);
+    });
 }
 
 function renderShop(items, levels, container, type) {
@@ -600,10 +843,22 @@ function updateFeverUI() {
         banner.style.display = "block";
         timer.textContent = feverSecondsLeft;
         coinBtn.classList.add("fever");
+        coinBtn.textContent = "🔥";
     } else {
         banner.style.display = "none";
         coinBtn.classList.remove("fever");
+        coinBtn.textContent = getActiveWorld().icon;
     }
+}
+
+function updateLevelUI() {
+    const needed = xpNeededForLevel(game.level);
+    const pct = Math.min(100, Math.floor((game.xp / needed) * 100));
+    document.getElementById("playerLevel").textContent = game.level;
+    document.getElementById("levelBonusPct").textContent = (game.level - 1) * 5;
+    document.getElementById("xpCurrent").textContent = format(game.xp);
+    document.getElementById("xpNeeded").textContent = format(needed);
+    document.getElementById("xpFill").style.width = `${pct}%`;
 }
 
 function checkAchievements() {
@@ -631,6 +886,9 @@ function checkAchievements() {
 }
 
 function update() {
+    applyWorldTheme();
+    updateLevelUI();
+
     document.getElementById("coins").textContent = format(game.coins);
     document.getElementById("power").textContent = format(game.power * multiplier());
     document.getElementById("auto").textContent = format(game.auto * multiplier());
@@ -641,13 +899,14 @@ function update() {
     soundBtn.textContent = game.soundEnabled ? "🔊 Son : Activé" : "🔇 Son : Coupé";
 
     updateFeverUI();
+    renderWorlds();
     renderShop(clickUpgrades, game.clickLevels, document.getElementById("clickShop"), "click");
     renderShop(autoUpgrades, game.autoLevels, document.getElementById("autoShop"), "auto");
 
     const rebirthPrice = 100000 * Math.pow(5, game.rebirths);
     const nextMult = 1 + game.rebirths + 1;
     document.getElementById("rebirthInfo").textContent =
-        `Prix : ${format(rebirthPrice)} pièces | Base actuelle : x${1 + game.rebirths} (prochain : x${nextMult})`;
+        `Prix : ${format(rebirthPrice)} pièces | Base rebirth actuelle : x${1 + game.rebirths} (prochain : x${nextMult})`;
 
     document.getElementById("rebirthButton").disabled = game.coins < rebirthPrice;
 
@@ -674,6 +933,7 @@ document.getElementById("coinButton").onclick = function (event) {
     const gain = game.power * multiplier();
     game.coins += gain;
     game.totalClicks++;
+    addXP(5 + Math.floor(game.power * 0.25));
     playTone(feverSecondsLeft > 0 ? 660 : 420, 0.05, "sine");
 
     if (feverSecondsLeft === 0 && Math.random() < 0.04) {
@@ -709,6 +969,7 @@ function spawnGoldenChest() {
 
 bonusButton.onclick = () => {
     game.coins += bonusValue;
+    addXP(25 * game.level);
     bonusButton.style.display = "none";
     clearTimeout(bonusTimeout);
     playTone(740, 0.12, "triangle");
@@ -723,7 +984,7 @@ bonusButton.onclick = () => {
 document.getElementById("rebirthButton").onclick = function () {
     const price = 100000 * Math.pow(5, game.rebirths);
     if (game.coins >= price) {
-        if (confirm("Faire un rebirth ? Tu vas perdre tes pièces et tes améliorations, mais garder ton multiplicateur et tes succès.")) {
+        if (confirm("Faire un rebirth ? Tu vas perdre tes pièces et tes améliorations, mais garder ton niveau, tes mondes débloqués, ton multiplicateur et tes succès.")) {
             game.coins = 0;
             game.power = 1;
             game.auto = 0;
@@ -739,7 +1000,7 @@ document.getElementById("rebirthButton").onclick = function () {
 };
 
 document.getElementById("resetButton").onclick = function () {
-    if (confirm("Effacer toute ta progression, y compris les rebirths et succès ?")) {
+    if (confirm("Effacer toute ta progression, y compris niveaux, mondes, rebirths et succès ?")) {
         feverSecondsLeft = 0;
         game = structuredClone(defaultGame);
         setMessage("Sauvegarde réinitialisée.");
@@ -748,9 +1009,10 @@ document.getElementById("resetButton").onclick = function () {
 };
 
 setInterval(() => {
-    const passiveGain = (game.auto * multiplier()) / 10;
-    if (passiveGain > 0) {
-        game.coins += passiveGain;
+    const autoGainPerSec = game.auto * multiplier();
+    if (autoGainPerSec > 0) {
+        game.coins += autoGainPerSec / 10;
+        addXP((game.auto * 0.5) / 10);
         update();
     }
 }, 100);
