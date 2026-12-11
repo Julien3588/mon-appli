@@ -15,7 +15,11 @@
     body {
       height: 100vh;
       overflow: hidden;
-      background: #0f172a;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.24), transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(236, 72, 153, 0.2), transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(14, 165, 233, 0.12), transparent 60%),
+        #090d1a;
       color: #f8fafc;
       display: flex;
       align-items: center;
@@ -25,17 +29,20 @@
 
     .app {
       width: 100%;
-      max-width: 1060px;
+      max-width: 1080px;
       height: calc(100vh - 32px);
       max-height: 760px;
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
       gap: 24px;
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 20px;
-      padding: 20px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      background: rgba(19, 27, 46, 0.86);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
     /* Zone gauche : la roue */
@@ -48,19 +55,29 @@
     }
 
     .result-banner {
-      min-height: 44px;
+      min-height: 48px;
       width: 100%;
-      background: #0f172a;
-      border: 1px solid #334155;
-      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(30, 41, 59, 0.85));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.05rem;
+      font-size: 1.08rem;
       font-weight: 700;
-      color: #38bdf8;
-      padding: 6px 14px;
+      color: #7dd3fc;
+      padding: 8px 16px;
       text-align: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      transition: transform 0.2s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .result-banner.winner {
+      color: #fef08a;
+      border-color: rgba(250, 204, 21, 0.75);
+      background: linear-gradient(135deg, rgba(124, 45, 18, 0.65), rgba(88, 28, 135, 0.65));
+      box-shadow: 0 0 24px rgba(250, 204, 21, 0.25);
+      transform: scale(1.015);
     }
 
     .wheel-stage {
@@ -74,45 +91,66 @@
       padding: 10px 0;
     }
 
+    .wheel-stage::before {
+      content: "";
+      position: absolute;
+      width: 72%;
+      aspect-ratio: 1 / 1;
+      max-height: 85%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.28), rgba(236, 72, 153, 0.12) 55%, transparent 72%);
+      filter: blur(18px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
     .pointer {
       position: absolute;
-      top: 4px;
+      top: 2px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 10;
       width: 0;
       height: 0;
-      border-left: 16px solid transparent;
-      border-right: 16px solid transparent;
-      border-top: 30px solid #f43f5e;
-      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));
+      border-left: 17px solid transparent;
+      border-right: 17px solid transparent;
+      border-top: 32px solid #fb7185;
+      filter: drop-shadow(0 6px 12px rgba(244, 63, 94, 0.55));
     }
 
     canvas {
+      position: relative;
+      z-index: 2;
       max-width: 100%;
       max-height: 100%;
       aspect-ratio: 1 / 1;
       border-radius: 50%;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      border: 4px solid rgba(248, 250, 252, 0.22);
+      box-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.55),
+        0 0 0 8px rgba(15, 23, 42, 0.55);
     }
 
     .spin-btn {
       width: 100%;
-      max-width: 280px;
-      padding: 12px 24px;
-      font-size: 1rem;
-      font-weight: 700;
+      max-width: 300px;
+      padding: 13px 26px;
+      font-size: 1.02rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
       border: none;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #22c55e, #16a34a);
+      border-radius: 14px;
+      background: linear-gradient(135deg, #10b981, #06b6d4 55%, #6366f1);
       color: #fff;
       cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.2s ease, filter 0.2s ease;
+      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.32);
+      transition: transform 0.14s ease, opacity 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
     }
 
     .spin-btn:hover:not(:disabled) {
-      filter: brightness(1.07);
-      transform: translateY(-1px);
+      filter: brightness(1.1);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(56, 189, 248, 0.4);
     }
 
     .spin-btn:active:not(:disabled) {
@@ -120,18 +158,19 @@
     }
 
     .spin-btn:disabled {
-      opacity: 0.5;
+      opacity: 0.45;
       cursor: not-allowed;
+      box-shadow: none;
     }
 
     /* Zone droite : choix & mélange des cases */
     .controls-panel {
       display: flex;
       flex-direction: column;
-      background: #0f172a;
-      border: 1px solid #334155;
-      border-radius: 16px;
-      padding: 16px;
+      background: rgba(11, 17, 32, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 18px;
+      padding: 18px;
       min-height: 0;
     }
 
@@ -140,70 +179,86 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .panel-header h2 {
-      font-size: 1rem;
+      font-size: 1.02rem;
       font-weight: 700;
+      background: linear-gradient(90deg, #f8fafc, #93c5fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .shuffle-btn {
-      padding: 6px 12px;
+      padding: 7px 13px;
       font-size: 0.85rem;
-      font-weight: 600;
-      border-radius: 8px;
-      border: 1px solid #475569;
-      background: #1e293b;
-      color: #f8fafc;
+      font-weight: 700;
+      border-radius: 10px;
+      border: 1px solid rgba(168, 85, 247, 0.45);
+      background: linear-gradient(135deg, rgba(126, 34, 206, 0.35), rgba(219, 39, 119, 0.35));
+      color: #f5d0fe;
       cursor: pointer;
-      transition: background 0.15s ease, transform 0.1s ease;
+      transition: background 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
       white-space: nowrap;
     }
 
-    .shuffle-btn:hover {
-      background: #334155;
+    .shuffle-btn:hover:not(:disabled) {
+      background: linear-gradient(135deg, rgba(147, 51, 234, 0.55), rgba(236, 72, 153, 0.55));
+      border-color: rgba(244, 114, 182, 0.8);
     }
 
-    .shuffle-btn:active {
+    .shuffle-btn:active:not(:disabled) {
       transform: scale(0.96);
+    }
+
+    .shuffle-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
     }
 
     .add-form {
       display: flex;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .add-form input {
       flex: 1;
       min-width: 0;
-      padding: 9px 12px;
-      border-radius: 9px;
-      border: 1px solid #334155;
-      background: #1e293b;
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(30, 41, 59, 0.85);
       color: #f8fafc;
       font-size: 0.92rem;
       outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     .add-form input:focus {
       border-color: #38bdf8;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
     }
 
     .add-btn {
-      padding: 9px 14px;
-      border-radius: 9px;
+      padding: 10px 16px;
+      border-radius: 10px;
       border: none;
-      background: #38bdf8;
-      color: #0f172a;
-      font-weight: 700;
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      color: #090d1a;
+      font-weight: 800;
       font-size: 0.9rem;
       cursor: pointer;
+      transition: filter 0.15s ease, transform 0.1s ease;
     }
 
     .add-btn:hover {
-      filter: brightness(1.08);
+      filter: brightness(1.1);
+    }
+
+    .add-btn:active {
+      transform: scale(0.97);
     }
 
     .items-list {
@@ -216,21 +271,37 @@
       padding-right: 4px;
     }
 
+    .items-list::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .items-list::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.25);
+      border-radius: 999px;
+    }
+
     .item-row {
       display: flex;
       align-items: center;
-      gap: 8px;
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 9px;
-      padding: 6px 8px;
+      gap: 10px;
+      background: rgba(30, 41, 59, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 11px;
+      padding: 7px 10px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .item-row:hover {
+      background: rgba(30, 41, 59, 0.95);
+      border-color: rgba(148, 163, 184, 0.32);
     }
 
     .color-dot {
-      width: 12px;
-      height: 12px;
+      width: 13px;
+      height: 13px;
       border-radius: 50%;
       flex-shrink: 0;
+      box-shadow: 0 0 10px currentColor;
     }
 
     .item-row input {
@@ -239,7 +310,8 @@
       background: transparent;
       border: none;
       color: #f8fafc;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
+      font-weight: 500;
       outline: none;
     }
 
@@ -253,17 +325,18 @@
       color: #94a3b8;
       font-size: 1rem;
       cursor: pointer;
-      padding: 2px 6px;
-      border-radius: 6px;
+      padding: 3px 7px;
+      border-radius: 7px;
+      transition: color 0.15s ease, background 0.15s ease;
     }
 
     .remove-btn:hover {
-      color: #f43f5e;
-      background: rgba(244, 63, 94, 0.12);
+      color: #fb7185;
+      background: rgba(244, 63, 94, 0.16);
     }
 
     .panel-footer {
-      margin-top: 10px;
+      margin-top: 12px;
       font-size: 0.78rem;
       color: #94a3b8;
       text-align: center;
@@ -325,19 +398,29 @@
 
       <div class="items-list" id="itemsList"></div>
 
-      <div class="panel-footer">2 cases minimum pour lancer la roue</div>
+      <div class="panel-footer">2 cases minimum pour lancer la roue • Rotation douce continue</div>
     </aside>
   </main>
 
   <script>
     const PALETTE = [
-      "#ef4444", "#f97316", "#eab308", "#22c55e",
-      "#06b6d4", "#3b82f6", "#8b5cf6", "#ec4899"
+      "#f43f5e", // rose corail
+      "#f97316", // orange vif
+      "#facc15", // jaune soleil
+      "#10b981", // émeraude
+      "#06b6d4", // cyan
+      "#3b82f6", // bleu électrique
+      "#8b5cf6", // violet
+      "#ec4899"  // magenta
     ];
+
+    const IDLE_SPEED = 0.0045; // radians par frame (~0,27 rad/s à 60 fps)
 
     let items = ["Pizza", "Sushi", "Tacos", "Burger", "Pâtes", "Salade"];
     let currentAngle = 0;
     let isSpinning = false;
+    let spinAnimId = null;
+    let idleAnimId = null;
 
     const canvas = document.getElementById("wheelCanvas");
     const ctx = canvas.getContext("2d");
@@ -349,6 +432,223 @@
     const spinBtn = document.getElementById("spinBtn");
     const resultBanner = document.getElementById("resultBanner");
 
-    function getDisplayLabel(idx) {
-      const val = (items[idx] || "").trim();
-      return val
+    function setBanner(text, isWinner = false) {
+      resultBanner.textContent = text;
+      resultBanner.classList.toggle("winner", isWinner);
+    }
+
+    function drawWheel() {
+      const w = canvas.width;
+      const h = canvas.height;
+      const cx = w / 2;
+      const cy = h / 2;
+      const radius = Math.min(cx, cy) - 6;
+
+      ctx.clearRect(0, 0, w, h);
+
+      if (items.length === 0) {
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+        ctx.fillStyle = "#1e293b";
+        ctx.fill();
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = "600 20px sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("Aucune case", cx, cy);
+        return;
+      }
+
+      const sliceAngle = (Math.PI * 2) / items.length;
+
+      items.forEach((label, idx) => {
+        const startAngle = currentAngle + idx * sliceAngle;
+        const endAngle = startAngle + sliceAngle;
+        const baseColor = PALETTE[idx % PALETTE.length];
+
+        // Léger dégradé radial par part pour plus de relief
+        const grad = ctx.createRadialGradient(cx, cy, 24, cx, cy, radius);
+        grad.addColorStop(0, baseColor + "cc");
+        grad.addColorStop(1, baseColor);
+
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, radius, startAngle, endAngle);
+        ctx.closePath();
+        ctx.fillStyle = grad;
+        ctx.fill();
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = "rgba(9, 13, 26, 0.75)";
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(startAngle + sliceAngle / 2);
+        ctx.textAlign = "right";
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "700 18px sans-serif";
+        ctx.shadowColor = "rgba(0, 0, 0, 0.55)";
+        ctx.shadowBlur = 5;
+
+        const maxTextWidth = radius - 42;
+        let text = label;
+        while (ctx.measureText(text).width > maxTextWidth && text.length > 1) {
+          text = text.slice(0, -1);
+        }
+        if (text !== label) text += "…";
+
+        ctx.fillText(text, radius - 18, 0);
+        ctx.restore();
+      });
+
+      // Centre de la roue
+      ctx.beginPath();
+      ctx.arc(cx, cy, 24, 0, Math.PI * 2);
+      ctx.fillStyle = "#090d1a";
+      ctx.fill();
+      ctx.lineWidth = 3.5;
+      ctx.strokeStyle = "#f8fafc";
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, 7, 0, Math.PI * 2);
+      ctx.fillStyle = "#38bdf8";
+      ctx.fill();
+    }
+
+    function idleLoop() {
+      if (!isSpinning && items.length > 0) {
+        currentAngle = (currentAngle + IDLE_SPEED) % (Math.PI * 2);
+        drawWheel();
+      }
+      idleAnimId = requestAnimationFrame(idleLoop);
+    }
+
+    function startIdleLoop() {
+      if (!idleAnimId) {
+        idleAnimId = requestAnimationFrame(idleLoop);
+      }
+    }
+
+    function renderList() {
+      itemsListEl.innerHTML = "";
+      countLabelEl.textContent = items.length;
+
+      items.forEach((value, idx) => {
+        const color = PALETTE[idx % PALETTE.length];
+        const row = document.createElement("div");
+        row.className = "item-row";
+
+        const dot = document.createElement("span");
+        dot.className = "color-dot";
+        dot.style.background = color;
+        dot.style.color = color;
+
+        const input = document.createElement("input");
+        input.type = "text";
+        input.value = value;
+        input.maxLength = 40;
+        input.addEventListener("input", (e) => {
+          items[idx] = e.target.value.trim() || `Case ${idx + 1}`;
+          drawWheel();
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "remove-btn";
+        delBtn.textContent = "✕";
+        delBtn.title = "Supprimer cette case";
+        delBtn.addEventListener("click", () => {
+          if (isSpinning) return;
+          items.splice(idx, 1);
+          syncUI();
+        });
+
+        row.append(dot, input, delBtn);
+        itemsListEl.appendChild(row);
+      });
+
+      spinBtn.disabled = items.length < 2 || isSpinning;
+    }
+
+    function syncUI() {
+      renderList();
+      drawWheel();
+    }
+
+    function shuffleItems() {
+      if (isSpinning || items.length < 2) return;
+      for (let i = items.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [items[i], items[j]] = [items[j], items[i]];
+      }
+      setBanner("Cases mélangées !", false);
+      syncUI();
+    }
+
+    function getWinnerIndex(angle) {
+      const sliceAngle = (Math.PI * 2) / items.length;
+      const pointerAngle = (-Math.PI / 2 - angle) % (Math.PI * 2);
+      const normalized = (pointerAngle + Math.PI * 2) % (Math.PI * 2);
+      return Math.floor(normalized / sliceAngle) % items.length;
+    }
+
+    function spinWheel() {
+      if (isSpinning || items.length < 2) return;
+      if (spinAnimId) cancelAnimationFrame(spinAnimId);
+
+      isSpinning = true;
+      spinBtn.disabled = true;
+      shuffleBtn.disabled = true;
+      setBanner("Tirage en cours...", false);
+
+      const startAngle = currentAngle;
+      const extraSpins = (5 + Math.floor(Math.random() * 4)) * Math.PI * 2;
+      const randomOffset = Math.random() * Math.PI * 2;
+      const targetAngle = startAngle + extraSpins + randomOffset;
+      const duration = 3600;
+      const startTime = performance.now();
+
+      function animate(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        currentAngle = startAngle + (targetAngle - startAngle) * eased;
+        drawWheel();
+
+        if (progress < 1) {
+          spinAnimId = requestAnimationFrame(animate);
+        } else {
+          spinAnimId = null;
+          currentAngle = targetAngle % (Math.PI * 2);
+          const winnerIdx = getWinnerIndex(currentAngle);
+          setBanner(`✨ Résultat : ${items[winnerIdx]}`, true);
+          isSpinning = false;
+          shuffleBtn.disabled = false;
+          spinBtn.disabled = items.length < 2;
+        }
+      }
+
+      spinAnimId = requestAnimationFrame(animate);
+    }
+
+    addForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (isSpinning) return;
+      const val = newItemInput.value.trim();
+      if (!val) return;
+      items.push(val);
+      newItemInput.value = "";
+      newItemInput.focus();
+      syncUI();
+    });
+
+    shuffleBtn.addEventListener("click", shuffleItems);
+    spinBtn.addEventListener("click", spinWheel);
+
+    syncUI();
+    startIdleLoop();
+  </script>
+</body>
+</html>
