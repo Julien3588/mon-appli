@@ -1,647 +1,225 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quiz Brevet 3e — Révisions Multi-Matières</title>
-  <style>
-    :root {
-      --bg: #0b1020;
-      --surface: #131b33;
-      --surface-2: #1a2444;
-      --text: #eef2ff;
-      --muted: #9aa7cc;
-      --accent: #6366f1;
-      --accent-hover: #423ada;
-      --success: #10b981;
-      --danger: #ef4444;
-      --border: rgba(255, 255, 255, 0.09);
-      --radius: 16px;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top right, #1d2754, var(--bg) 55%);
-      color: var(--text);
-      min-height: 100vh;
-      padding: 24px 16px 48px;
-      line-height: 1.5;
-    }
-
-    .app {
-      max-width: 780px;
-      margin: 0 auto;
-    }
-
-    header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 24px;
-    }
-
-    .brand h1 {
-      font-size: 1.65rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .brand p {
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    .stats-pill {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-weight: 600;
-      font-size: 0.92rem;
-      display: flex;
-      gap: 14px;
-    }
-
-    .stats-pill span strong {
-      color: #a5b4fc;
-    }
-
-    .subjects {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 20px;
-    }
-
-    .subject-btn {
-      background: var(--surface);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-
-    .subject-btn:hover {
-      color: var(--text);
-      border-color: rgba(165, 180, 252, 0.4);
-    }
-
-    .subject-btn.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-      box-shadow: 0 8px 20px -6px rgba(99, 102, 241, 0.65);
-    }
-
-    .progress-wrap {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      height: 10px;
-      overflow: hidden;
-      margin-bottom: 22px;
-    }
-
-    .progress-bar {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #6366f1, #22d3ee);
-      transition: width 0.3s ease;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 28px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
-    }
-
-    .meta-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      gap: 12px;
-    }
-
-    .badge {
-      display: inline-block;
-      background: rgba(99, 102, 241, 0.16);
-      color: #c7d2fe;
-      border: 1px solid rgba(99, 102, 241, 0.35);
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .q-counter {
-      color: var(--muted);
-      font-size: 0.88rem;
-      font-weight: 600;
-    }
-
-    .question {
-      font-size: 1.25rem;
-      font-weight: 700;
-      margin-bottom: 22px;
-    }
-
-    .options {
-      display: grid;
-      gap: 12px;
-    }
-
-    .option-btn {
-      width: 100%;
-      text-align: left;
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 18px;
-      font-size: 1rem;
-      cursor: pointer;
-      transition: transform 0.12s ease, border-color 0.18s ease, background 0.18s ease;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .option-btn:hover:not(:disabled) {
-      border-color: #818cf8;
-      transform: translateX(3px);
-    }
-
-    .option-btn:disabled {
-      cursor: default;
-    }
-
-    .option-key {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.08);
-      display: grid;
-      place-items: center;
-      font-size: 0.85rem;
-      font-weight: 700;
-      flex-shrink: 0;
-    }
-
-    .option-btn.correct {
-      background: rgba(16, 185, 129, 0.18);
-      border-color: var(--success);
-      color: #d1fae5;
-    }
-
-    .option-btn.correct .option-key {
-      background: var(--success);
-      color: #fff;
-    }
-
-    .option-btn.wrong {
-      background: rgba(239, 68, 68, 0.18);
-      border-color: var(--danger);
-      color: #fee2e2;
-    }
-
-    .option-btn.wrong .option-key {
-      background: var(--danger);
-      color: #fff;
-    }
-
-    .feedback {
-      margin-top: 20px;
-      padding: 16px 18px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.04);
-      border-left: 4px solid var(--accent);
-      display: none;
-    }
-
-    .feedback.show {
-      display: block;
-    }
-
-    .feedback.ok {
-      border-left-color: var(--success);
-    }
-
-    .feedback.ko {
-      border-left-color: var(--danger);
-    }
-
-    .feedback-title {
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .feedback-text {
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    .footer-actions {
-      margin-top: 22px;
-      display: flex;
-      justify-content: flex-end;
-      gap: 12px;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      border-radius: 12px;
-      padding: 12px 22px;
-      font-size: 0.98rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.18s ease, transform 0.12s ease;
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      background: var(--accent-hover);
-      transform: translateY(-1px);
-    }
-
-    .btn-primary:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .result-box {
-      text-align: center;
-      padding: 12px 0;
-    }
-
-    .score-big {
-      font-size: 3rem;
-      font-weight: 800;
-      background: linear-gradient(90deg, #818cf8, #22d3ee);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin: 10px 0;
-    }
-
-    .result-msg {
-      color: var(--muted);
-      margin-bottom: 24px;
-      font-size: 1.05rem;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quiz Brevet</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1c2033;--mu:#6b7090;--ac:#4f46e5;--ok:#16a34a;--ko:#dc2626;--bd:#d9dcea}
+@media(prefers-color-scheme:dark){:root{--bg:#12141f;--card:#1c2030;--tx:#eceefa;--mu:#9aa0c3;--ac:#818cf8;--ok:#4ade80;--ko:#f87171;--bd:#33385a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+main{max-width:640px;margin:0 auto;padding:20px 16px}
+h1{font-size:1.5rem;margin:0 0 4px}
+.sub{color:var(--mu);margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+button{font:inherit;color:var(--tx);cursor:pointer}
+.mat,.opt{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;text-align:left}
+.mat:hover,.opt:hover:not(:disabled){border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:20px}
+.bar{height:6px;background:var(--bd);border-radius:3px;margin:8px 0 16px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ac)}
+.top{display:flex;justify-content:space-between;color:var(--mu);font-size:.9rem}
+.q{font-size:1.15rem;font-weight:600;margin:0 0 14px}
+.opts{display:grid;gap:8px}
+.opt{width:100%}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}
+.opt.ko{border-color:var(--ko);background:color-mix(in srgb,var(--ko) 15%,var(--card))}
+.go{margin-top:14px;background:var(--ac);color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:600}
+.ghost{background:none;border:1px solid var(--bd);color:var(--tx)}
+.score{font-size:2.4rem;font-weight:700;margin:6px 0}
+.miss{border-top:1px solid var(--bd);padding:10px 0;font-size:.95rem}
+.miss b{color:var(--ok)}
+</style>
 </head>
 <body>
-  <div class="app">
-    <header>
-      <div class="brand">
-        <h1>Quiz Brevet 3e</h1>
-        <p>Révise toutes les matières avec correction expliquée</p>
-      </div>
-      <div class="stats-pill">
-        <span>Score : <strong id="score-val">0</strong></span>
-        <span>Série : <strong id="streak-val">0</strong></span>
-      </div>
-    </header>
-
-    <nav class="subjects" id="subject-filters" aria-label="Choisir une matière"></nav>
-
-    <div class="progress-wrap">
-      <div class="progress-bar" id="progress-bar"></div>
-    </div>
-
-    <main class="card" id="quiz-card"></main>
-  </div>
-
-  <script>
-    const QUESTIONS = [
-      // MATHÉMATIQUES
-      {
-        subject: "Maths",
-        question: "Quelle est la forme factorisée de x² - 9 ?",
-        options: ["(x - 3)²", "(x - 3)(x + 3)", "(x + 9)(x - 1)", "x(x - 9)"],
-        answer: 1,
-        explanation: "C'est une identité remarquable a² - b² = (a - b)(a + b) avec a = x et b = 3."
-      },
-      {
-        subject: "Maths",
-        question: "Dans un triangle rectangle, si l'hypoténuse mesure 10 cm et un côté mesure 6 cm, combien mesure le troisième côté ?",
-        options: ["4 cm", "8 cm", "12 cm", "√136 cm"],
-        answer: 1,
-        explanation: "D'après le théorème de Pythagore : 6² + c² = 10² → 36 + c² = 100 → c² = 64 → c = 8 cm."
-      },
-      {
-        subject: "Maths",
-        question: "Quel est l'antécédent de 7 par la fonction f(x) = 2x + 1 ?",
-        options: ["15", "3", "4", "3,5"],
-        answer: 1,
-        explanation: "On résout 2x + 1 = 7 → 2x = 6 → x = 3."
-      },
-
-      // FRANÇAIS
-      {
-        subject: "Français",
-        question: "Quel temps est utilisé dans « Si j'avais révisé plus tôt, j'aurais réussi » ?",
-        options: [
-          "Plus-que-parfait et conditionnel passé",
-          "Imparfait et conditionnel présent",
-          "Passé simple et futur antérieur",
-          "Subjonctif imparfait et conditionnel passé"
-        ],
-        answer: 0,
-        explanation: "« Avais révisé » est au plus-que-parfait de l'indicatif et « aurais réussi » au conditionnel passé (irréel du passé)."
-      },
-      {
-        subject: "Français",
-        question: "Quelle figure de style caractérise « Ce silence était un poids sur nos épaules » ?",
-        options: ["Une comparaison", "Une métaphore", "Un oxymore", "Une hyperbole"],
-        answer: 1,
-        explanation: "Le silence est assimilé directement à un poids sans outil de comparaison : c'est une métaphore."
-      },
-      {
-        subject: "Français",
-        question: "Dans « La lettre qu'il a écrite est arrivée », quelle est la fonction de « qu' » ?",
-        options: ["Sujet de « a écrite »", "COD de « a écrite »", "Complément du nom", "COI"],
-        answer: 1,
-        explanation: "« Qu' » remplace « la lettre » : il a écrit quoi ? La lettre → COD."
-      },
-
-      // HISTOIRE-GÉO
-      {
-        subject: "Histoire-Géo",
-        question: "Quel événement marque le début de la Première Guerre mondiale en 1914 ?",
-        options: [
-          "La bataille de Verdun",
-          "L'attentat de Sarajevo",
-          "La signature du traité de Versailles",
-          "La révolution russe"
-        ],
-        answer: 1,
-        explanation: "L'assassinat de l'archiduc François-Ferdinand à Sarajevo le 28 juin 1914 déclenche le jeu des alliances."
-      },
-      {
-        subject: "Histoire-Géo",
-        question: "En géographie, qu'appelle-t-on une « aire urbaine » ?",
-        options: [
-          "Uniquement le centre historique d'une ville",
-          "Un espace rural isolé",
-          "Un pôle urbain et sa couronne périurbaine",
-          "Une zone exclusivement industrielle"
-        ],
-        answer: 2,
-        explanation: "Une aire urbaine associe un pôle urbain (ville-centre et banlieue) et sa couronne périurbaine."
-      },
-      {
-        subject: "Histoire-Géo",
-        question: "Quel texte fonde la République en France en 1946 après la Seconde Guerre mondiale ?",
-        options: [
-          "La Charte de l'environnement",
-          "La Constitution de la IVe République",
-          "La Déclaration des droits de l'homme et du citoyen",
-          "L'appel du 18 Juin"
-        ],
-        answer: 1,
-        explanation: "La Constitution de 1946 instaure la IVe République et consacre de nouveaux droits sociaux."
-      },
-
-      // SVT
-      {
-        subject: "SVT",
-        question: "Où se trouve l'information génétique dans une cellule eucaryote ?",
-        options: ["Dans le cytoplasme uniquement", "Dans le noyau (ADN)", "Dans la membrane plasmique", "Dans la paroi"],
-        answer: 1,
-        explanation: "Chez les eucaryotes, l'ADN est principalement enfermé dans le noyau sous forme de chromosomes."
-      },
-      {
-        subject: "SVT",
-        question: "Quel organite produit l'essentiel de l'énergie (ATP) par respiration cellulaire ?",
-        options: ["Le ribosome", "La mitochondrie", "Le chloroplaste", "L'appareil de Golgi"],
-        answer: 1,
-        explanation: "La mitochondrie réalise la respiration cellulaire à partir du glucose et du dioxygène."
-      },
-      {
-        subject: "SVT",
-        question: "Quel type de micro-organisme est responsable de la tuberculose ?",
-        options: ["Un virus", "Une bactérie", "Un champignon microscopique", "Un prion"],
-        answer: 1,
-        explanation: "La tuberculose est causée par une bactérie (Mycobacterium tuberculosis), soignée par antibiotiques."
-      },
-
-      // PHYSIQUE-CHIMIE
-      {
-        subject: "Physique-Chimie",
-        question: "Quelle est l'unité légale de la tension électrique dans le Système international ?",
-        options: ["L'ampère (A)", "L'ohm (Ω)", "Le volt (V)", "Le watt (W)"],
-        answer: 2,
-        explanation: "La tension se mesure en volts (V) avec un voltmètre branché en dérivation."
-      },
-      {
-        subject: "Physique-Chimie",
-        question: "Quelle est la formule chimique de l'ion chlorure ?",
-        options: ["Cl⁺", "Cl⁻", "Cl₂", "NaCl"],
-        answer: 1,
-        explanation: "L'atome de chlore gagne un électron pour devenir l'ion chlorure, noté Cl⁻."
-      },
-      {
-        subject: "Physique-Chimie",
-        question: "Quelle relation lie vitesse (v), distance (d) et durée (t) ?",
-        options: ["v = d × t", "v = t / d", "v = d / t", "v = d + t"],
-        answer: 2,
-        explanation: "La vitesse moyenne est égale à la distance parcourue divisée par la durée du parcours : v = d / t."
-      },
-
-      // ANGLAIS
-      {
-        subject: "Anglais",
-        question: "Complète : « She ___ in London since 2021. »",
-        options: ["lives", "has lived", "lived", "is living"],
-        answer: 1,
-        explanation: "Avec « since + date » et une action qui continue dans le présent, on utilise le present perfect (has + participe passé)."
-      },
-      {
-        subject: "Anglais",
-        question: "Quel mot signifie « améliorer » en anglais ?",
-        options: ["Improve", "Avoid", "Require", "Waste"],
-        answer: 0,
-        explanation: "« To improve » signifie améliorer (avoid = éviter, require = exiger/nécessiter, waste = gaspiller)."
-      }
-    ];
-
-    const SUBJECTS = ["Toutes", "Maths", "Français", "Histoire-Géo", "SVT", "Physique-Chimie", "Anglais"];
-
-    let selectedSubject = "Toutes";
-    let pool = [...QUESTIONS];
-    let currentIndex = 0;
-    let score = 0;
-    let streak = 0;
-    let answered = false;
-
-    const filtersEl = document.getElementById("subject-filters");
-    const cardEl = document.getElementById("quiz-card");
-    const scoreEl = document.getElementById("score-val");
-    const streakEl = document.getElementById("streak-val");
-    const progressEl = document.getElementById("progress-bar");
-
-    function shuffle(arr) {
-      const copy = [...arr];
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
-      return copy;
-    }
-
-    function renderFilters() {
-      filtersEl.innerHTML = "";
-      SUBJECTS.forEach((subj) => {
-        const btn = document.createElement("button");
-        btn.className = "subject-btn" + (subj === selectedSubject ? " active" : "");
-        btn.textContent = subj;
-        btn.addEventListener("click", () => startQuiz(subj));
-        filtersEl.appendChild(btn);
-      });
-    }
-
-    function startQuiz(subject = "Toutes") {
-      selectedSubject = subject;
-      const filtered = subject === "Toutes"
-        ? QUESTIONS
-        : QUESTIONS.filter((q) => q.subject === subject);
-
-      pool = shuffle(filtered);
-      currentIndex = 0;
-      score = 0;
-      streak = 0;
-      answered = false;
-
-      updateStats();
-      renderFilters();
-      renderQuestion();
-    }
-
-    function updateStats() {
-      scoreEl.textContent = `${score} / ${pool.length}`;
-      streakEl.textContent = streak;
-      const pct = pool.length ? (currentIndex / pool.length) * 100 : 0;
-      progressEl.style.width = `${pct}%`;
-    }
-
-    function renderQuestion() {
-      answered = false;
-      updateStats();
-
-      if (currentIndex >= pool.length) {
-        renderResult();
-        return;
-      }
-
-      const q = pool[currentIndex];
-      const letters = ["A", "B", "C", "D"];
-
-      cardEl.innerHTML = `
-        <div class="meta-row">
-          <span class="badge">${q.subject}</span>
-          <span class="q-counter">Question ${currentIndex + 1} sur ${pool.length}</span>
-        </div>
-        <div class="question">${q.question}</div>
-        <div class="options" id="options-list"></div>
-        <div class="feedback" id="feedback-box">
-          <div class="feedback-title" id="feedback-title"></div>
-          <div class="feedback-text">${q.explanation}</div>
-        </div>
-        <div class="footer-actions">
-          <button class="btn-primary" id="next-btn" disabled>
-            ${currentIndex + 1 === pool.length ? "Voir mon bilan" : "Question suivante"}
-          </button>
-        </div>
-      `;
-
-      const optionsList = document.getElementById("options-list");
-      q.options.forEach((optText, idx) => {
-        const btn = document.createElement("button");
-        btn.className = "option-btn";
-        btn.innerHTML = `<span class="option-key">${letters[idx]}</span><span>${optText}</span>`;
-        btn.addEventListener("click", () => handleAnswer(idx));
-        optionsList.appendChild(btn);
-      });
-
-      document.getElementById("next-btn").addEventListener("click", () => {
-        currentIndex++;
-        renderQuestion();
-      });
-    }
-
-    function handleAnswer(selectedIdx) {
-      if (answered) return;
-      answered = true;
-
-      const q = pool[currentIndex];
-      const allBtns = document.querySelectorAll(".option-btn");
-      const feedbackBox = document.getElementById("feedback-box");
-      const feedbackTitle = document.getElementById("feedback-title");
-      const nextBtn = document.getElementById("next-btn");
-
-      allBtns.forEach((btn) => (btn.disabled = true));
-
-      const isCorrect = selectedIdx === q.answer;
-      allBtns[q.answer].classList.add("correct");
-
-      if (isCorrect) {
-        score++;
-        streak++;
-        feedbackBox.classList.add("show", "ok");
-        feedbackTitle.textContent = "Bien joué ! Bonne réponse.";
-      } else {
-        streak = 0;
-        allBtns[selectedIdx].classList.add("wrong");
-        feedbackBox.classList.add("show", "ko");
-        feedbackTitle.textContent = "Pas tout à fait...";
-      }
-
-      updateStats();
-      nextBtn.disabled = false;
-    }
-
-    function renderResult() {
-      progressEl.style.width = "100%";
-      const ratio = pool.length ? score / pool.length : 0;
-
-      let message = "Continue tes révisions, chaque question te rapproche du brevet !";
-      if (ratio >= 0.8) {
-        message = "Excellent niveau ! Tu maîtrises très bien ces notions de 3e.";
-      } else if (ratio >= 0.5) {
-        message = "Bon travail ! Relis les explications des questions ratées pour progresser encore.";
-      }
-
-      cardEl.innerHTML = `
-        <div class="result-box">
-          <span class="badge">${selectedSubject}</span>
-          <div class="score-big">${score} / ${pool.length}</div>
-          <p class="result-msg">${message}</p>
-          <button class="btn-primary" id="replay-btn">Rejouer une nouvelle série</button>
-        </div>
-      `;
-
-      document.getElementById("replay-btn").addEventListener("click", () => startQuiz(selectedSubject));
-    }
-
-    startQuiz("Toutes");
-  </script>
+<main id="app"></main>
+<script>
+// Format : [question, bonne réponse, faux 1, faux 2, faux 3]
+const D={
+"Français":[
+["Nature du mot « rapidement » ?","adverbe","adjectif","nom","verbe"],
+["Temps de « il avait mangé » ?","plus-que-parfait","imparfait","passé composé","passé simple"],
+["Auteur des « Fables » ?","La Fontaine","Molière","Hugo","Racine"],
+["« Il pleut des cordes » est…","une métaphore","une comparaison","une litote","une anaphore"],
+["Pluriel de « cheval » ?","chevaux","chevals","chevaus","chevalx"],
+["Fonction de « le chat » dans « Le chat dort » ?","sujet","COD","COI","attribut"],
+["Auteur des « Misérables » ?","Victor Hugo","Zola","Balzac","Flaubert"],
+["Auteur du « Dormeur du val » ?","Rimbaud","Verlaine","Baudelaire","Apollinaire"],
+["Participe passé de « prendre » ?","pris","prit","prendu","prenu"],
+["Synonyme de « courageux » ?","vaillant","timide","paresseux","lâche"],
+["Contraire de « généreux » ?","avare","prodigue","aimable","large"],
+["Auteur du « Cid » ?","Corneille","Molière","Racine","Voltaire"],
+["Mode de « Qu’il vienne » ?","subjonctif","indicatif","impératif","conditionnel"],
+["« Les fleurs que j’ai ___ » :","cueillies","cueilli","cueillis","cueillie"],
+["« Candide » est un conte de…","Voltaire","Diderot","Rousseau","Montesquieu"],
+["« Fort comme un lion » est…","une comparaison","une métaphore","une hyperbole","une antithèse"],
+["Un texte qui cherche à convaincre est…","argumentatif","narratif","descriptif","explicatif"],
+["Auteur de « Madame Bovary » ?","Flaubert","Maupassant","Stendhal","Zola"],
+["Nombre de syllabes d’un alexandrin ?","12","8","10","14"],
+["« Il ___ parti hier. »","est","et","es","ait"]],
+"Mathématiques":[
+["Résoudre 3x + 5 = 20 :","x = 5","x = 15","x = 6","x = 25/3"],
+["Aire d’un disque de rayon r ?","πr²","2πr","πr","2πr²"],
+["Pythagore (c hypoténuse) :","a² + b² = c²","a + b = c","a² − b² = c²","ab = c"],
+["Développer (x + 3)² :","x² + 6x + 9","x² + 9","x² + 3x + 9","x² + 6x + 6"],
+["Factoriser x² − 9 :","(x − 3)(x + 3)","(x − 3)²","(x + 3)²","x(x − 9)"],
+["√49 = ?","7","6","8","24,5"],
+["25 % de 80 = ?","20","25","40","16"],
+["Somme des angles d’un triangle ?","180°","90°","360°","270°"],
+["Médiane de 2 ; 5 ; 7 ; 9 ; 12 ?","7","5","9","6"],
+["Probabilité d’obtenir 6 avec un dé équilibré ?","1/6","1/3","1/2","6"],
+["Coefficient directeur de f(x) = 3x − 2 ?","3","−2","2","1/3"],
+["Volume d’un cube de côté 3 cm ?","27 cm³","9 cm³","18 cm³","81 cm³"],
+["2⁵ = ?","32","10","25","16"],
+["Écriture scientifique de 4 500 :","4,5 × 10³","45 × 10²","4,5 × 10²","4,5 × 10⁴"],
+["PGCD de 12 et 18 ?","6","3","2","36"],
+["Solutions de x² = 16 :","4 et −4","4 seulement","8","−4 seulement"],
+["Périmètre d’un cercle de rayon r ?","2πr","πr²","πr","4πr"],
+["Image de 2 par f(x) = x² − 1 ?","3","1","4","5"],
+["Moyenne de 4, 8 et 12 ?","8","12","6","24"],
+["Résoudre 2x < 6 :","x < 3","x > 3","x < 12","x ≤ 3"]],
+"Histoire-Géo-EMC":[
+["Début de la Première Guerre mondiale ?","1914","1918","1939","1905"],
+["Date de l’armistice de 1918 ?","11 novembre","8 mai","14 juillet","11 septembre"],
+["Début de la Révolution française ?","1789","1799","1815","1848"],
+["Fin de la guerre en Europe (1945) ?","8 mai 1945","11 novembre 1918","6 juin 1944","2 septembre 1945"],
+["Débarquement en Normandie ?","6 juin 1944","8 mai 1945","1er septembre 1939","14 juin 1940"],
+["Chef du régime de Vichy ?","Pétain","de Gaulle","Clemenceau","Blum"],
+["Qui lance l’appel du 18 juin 1940 ?","de Gaulle","Pétain","Jean Moulin","Churchill"],
+["Nom du génocide des Juifs par les nazis ?","la Shoah","la Nakba","le Goulag","la Terreur"],
+["Traité de 1992 qui prépare l’euro ?","Maastricht","Rome","Lisbonne","Versailles"],
+["La guerre froide oppose…","États-Unis et URSS","France et Allemagne","Chine et Japon","UE et Russie"],
+["Chute du mur de Berlin ?","1989","1961","1991","1975"],
+["Construction du mur de Berlin ?","1961","1949","1989","1945"],
+["Fin de la guerre d’Algérie ?","1962","1954","1958","1945"],
+["Naissance de la Ve République ?","1958","1946","1969","1945"],
+["Devise de la République française ?","Liberté, Égalité, Fraternité","Travail, Famille, Patrie","Dieu et mon droit","Unité, Justice, Progrès"],
+["Loi de séparation des Églises et de l’État ?","1905","1881","1958","1789"],
+["Plus long fleuve de France ?","la Loire","la Seine","le Rhône","la Garonne"],
+["Capitale du Brésil ?","Brasília","Rio de Janeiro","São Paulo","Salvador"],
+["Nombre de régions en France métropolitaine ?","13","12","18","22"],
+["Plus grand océan du monde ?","Pacifique","Atlantique","Indien","Arctique"]],
+"Physique-Chimie":[
+["Formule de l’eau ?","H₂O","CO₂","O₂","NaCl"],
+["Unité de la force ?","newton","joule","watt","pascal"],
+["Loi d’Ohm :","U = R × I","U = R + I","I = U × R","R = U × I"],
+["Unité de l’intensité ?","ampère","volt","ohm","watt"],
+["Vitesse de la lumière (vide) ?","≈ 300 000 km/s","≈ 340 m/s","≈ 3 000 km/s","≈ 30 000 km/s"],
+["Vitesse du son dans l’air ?","≈ 340 m/s","≈ 300 000 km/s","≈ 34 m/s","≈ 3 400 m/s"],
+["Formule de la vitesse :","v = d / t","v = d × t","v = t / d","v = d + t"],
+["Particules de charge négative ?","électrons","protons","neutrons","noyaux"],
+["pH d’une solution neutre ?","7","0","14","1"],
+["Gaz émis par la combustion du carbone ?","dioxyde de carbone","dioxygène","diazote","hélium"],
+["Puissance électrique :","P = U × I","P = U + I","P = I / U","P = R / U"],
+["Unité de l’énergie ?","joule","watt","newton","volt"],
+["Gaz le plus abondant dans l’air ?","diazote","dioxygène","dioxyde de carbone","argon"],
+["Poids d’un objet :","P = m × g","P = m / g","P = m + g","P = g / m"],
+["Dans un circuit en série, l’intensité est…","la même partout","divisée","nulle","doublée"],
+["Passage solide → liquide ?","fusion","solidification","vaporisation","condensation"],
+["Une solution contenant des ions H⁺ est…","acide","basique","neutre","un sel"],
+["Charge du proton ?","positive","négative","nulle","variable"],
+["En dérivation, la tension est…","la même sur chaque branche","additionnée","nulle","divisée"],
+["Énergie renouvelable :","l’énergie solaire","le charbon","le pétrole","l’uranium"]],
+"SVT":[
+["Organite de la photosynthèse ?","chloroplaste","mitochondrie","noyau","vacuole"],
+["Support de l’information génétique ?","l’ADN","l’ATP","l’amidon","le glucose"],
+["Nombre de chromosomes humains ?","46","23","44","48"],
+["Où a lieu l’essentiel de l’absorption des nutriments ?","intestin grêle","estomac","côlon","œsophage"],
+["Gamète mâle ?","spermatozoïde","ovule","zygote","embryon"],
+["La fécondation donne…","un œuf (zygote)","un spermatozoïde","un ovule","un fœtus"],
+["Gaz absorbé par les plantes pour la photosynthèse ?","dioxyde de carbone","dioxygène","diazote","hydrogène"],
+["Les globules rouges transportent…","le dioxygène","les anticorps","les hormones","les vitamines"],
+["Rôle des globules blancs ?","défense immunitaire","transport du O₂","digestion","respiration"],
+["Auteur de la théorie de l’évolution par sélection naturelle ?","Darwin","Pasteur","Curie","Newton"],
+["Un vaccin stimule…","le système immunitaire","la digestion","la respiration","la croissance"],
+["Cause des séismes ?","mouvements des plaques","marées","vent solaire","érosion"],
+["Source d’énergie de la photosynthèse ?","la lumière","la chaleur du sol","l’eau","le vent"],
+["Qui a découvert les lois de l’hérédité ?","Mendel","Darwin","Pasteur","Lamarck"],
+["Un gène est…","une portion d’ADN","un chromosome","une cellule","une protéine"],
+["La méiose produit…","des gamètes","des cellules de peau","des globules","des neurones"],
+["Principale cause du réchauffement actuel ?","gaz à effet de serre","éruptions volcaniques","marées","taches solaires"],
+["Les antibiotiques agissent contre…","les bactéries","les virus","les allergies","les toxines"],
+["Organe qui pompe le sang ?","le cœur","le poumon","le foie","le rein"],
+["La biodiversité désigne…","la variété du vivant","le nombre d’humains","une forêt","un climat"]],
+"Technologie":[
+["Un algorithme est…","une suite d’instructions","un composant","un câble","un capteur"],
+["Un capteur…","mesure une grandeur physique","produit un mouvement","stocke des données","fournit l’énergie"],
+["Un actionneur…","produit une action (ex. moteur)","mesure la température","stocke l’énergie","affiche l’heure"],
+["Un octet contient…","8 bits","4 bits","16 bits","10 bits"],
+["Un bit peut valoir…","0 ou 1","0 à 9","0 à 255","A ou B"],
+["Une boucle en programmation…","répète des instructions","arrête le programme","efface les données","relie deux câbles"],
+["LED signifie…","diode électroluminescente","lampe à économie","lumière énergétique","diode laser"],
+["Le cahier des charges décrit…","les besoins et fonctions attendues","le prix de vente","le mode d’emploi","les couleurs"],
+["L’acier est un alliage de…","fer et carbone","cuivre et zinc","aluminium et fer","étain et plomb"],
+["Une éolienne transforme…","le vent en électricité","le soleil en chaleur","l’eau en vapeur","la chaleur en vent"],
+["Une instruction « si… alors » est…","une condition","une boucle","une variable","une fonction"],
+["Une adresse IP identifie…","un appareil sur un réseau","un mot de passe","un logiciel","un fichier"],
+["Le Wi-Fi est un réseau…","sans fil","filaire","optique","électrique"],
+["Le HTML sert à…","décrire une page web","coder un robot","dessiner en 3D","stocker des mails"],
+["L’impression 3D est une fabrication…","additive","soustractive","par moulage","par pliage"],
+["Dans une chaîne d’énergie, on trouve…","alimenter, distribuer, convertir, transmettre","lire, écrire, copier, coller","acquérir, traiter, communiquer","chauffer, refroidir"],
+["Dernière étape du cycle de vie d’un produit ?","fin de vie / recyclage","conception","fabrication","utilisation"],
+["Une variable est…","une zone mémoire nommée","un type de câble","un capteur","une boucle"],
+["Arduino est une carte à…","microcontrôleur","écran tactile","processeur de PC","disque dur"],
+["Piliers du développement durable ?","économique, social, environnemental","politique, militaire, sportif","local, national, mondial","privé, public, associatif"]],
+"Anglais":[
+["Past of « go » :","went","goed","gone","going"],
+["I ___ a student.","am","is","are","be"],
+["Plural of « child » :","children","childs","childen","childes"],
+["Opposite of « hot » :","cold","warm","big","slow"],
+["She ___ TV every night.","watches","watch","watching","watchs"],
+["« Dog » means…","chien","chat","cheval","oiseau"],
+["There ___ two books on the table.","are","is","be","am"],
+["Past participle of « write » :","written","wrote","writed","writing"],
+["If it rains, I ___ stay home.","will","would","am","have"],
+["Comparative of « good » :","better","gooder","more good","best"],
+["Correct sentence :","He doesn’t like apples.","He don’t like apples.","He not like apples.","He doesn’t likes apples."],
+["Question word for a place :","Where","When","Who","Why"],
+["Yesterday I ___ pizza.","ate","eat","eaten","eating"],
+["« Library » means…","bibliothèque","librairie","bureau","école"],
+["How ___ apples do you have?","many","much","long","old"],
+["Superlative of « big » :","the biggest","the bigger","the most big","biggest the"],
+["I have lived here ___ 2010.","since","for","ago","during"],
+["Past of « buy » :","bought","buyed","boughted","buy"],
+["Reply to « Thank you » :","You’re welcome.","Goodbye.","Please.","Sorry."],
+["She is ___ than her brother.","taller","tallest","more tall","tall"]]
+};
+const app=document.getElementById("app");
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+let S;
+function home(){
+  app.innerHTML='<h1>Quiz Brevet</h1><p class="sub">20 questions par matière. Choisis une matière :</p><div class="grid">'+
+  Object.keys(D).map(m=>'<button class="mat" data-m="'+m+'"><b>'+m+'</b><br><small style="color:var(--mu)">20 questions</small></button>').join("")+'</div>';
+  app.querySelectorAll(".mat").forEach(b=>b.onclick=()=>start(b.dataset.m));
+}
+function start(m){S={m,qs:shuf(D[m]),i:0,sc:0,miss:[],done:false};show()}
+function show(){
+  if(S.i>=S.qs.length)return end();
+  const q=S.qs[S.i],opts=shuf(q.slice(1));S.done=false;
+  app.innerHTML='<div class="card"><div class="top"><span>'+S.m+'</span><span>Question '+(S.i+1)+'/20 · Score '+S.sc+'</span></div>'+
+  '<div class="bar"><i style="width:'+(S.i*5)+'%"></i></div><p class="q">'+esc(q[0])+'</p><div class="opts">'+
+  opts.map(o=>'<button class="opt">'+esc(o)+'</button>').join("")+'</div><div id="nx"></div></div>';
+  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(b,q));
+}
+function pick(b,q){
+  if(S.done)return;S.done=true;
+  const good=b.textContent===q[1];
+  if(good)S.sc++;else S.miss.push(q);
+  app.querySelectorAll(".opt").forEach(o=>{o.disabled=true;if(o.textContent===q[1])o.classList.add("ok");else if(o===b)o.classList.add("ko")});
+  document.getElementById("nx").innerHTML='<button class="go">'+(S.i===19?"Voir le résultat":"Suivant")+'</button>';
+  document.querySelector(".go").onclick=()=>{S.i++;show()};
+}
+function end(){
+  const n=S.sc,msg=n>=16?"Excellent !":n>=12?"Très bien !":n>=10?"Tu as la moyenne, continue !":"Il faut réviser, tu vas y arriver !";
+  app.innerHTML='<div class="card"><div class="top"><span>'+S.m+'</span></div><div class="score">'+n+' / 20</div><p>'+msg+' ('+(n*5)+' %)</p>'+
+  (S.miss.length?'<h3>À revoir</h3>'+S.miss.map(q=>'<div class="miss">'+esc(q[0])+'<br>Bonne réponse : <b>'+esc(q[1])+'</b></div>').join(""):'<p>Aucune erreur, bravo !</p>')+
+  '<button class="go" id="re">Rejouer</button> <button class="go ghost" id="hm">Autres matières</button></div>';
+  document.getElementById("re").onclick=()=>start(S.m);
+  document.getElementById("hm").onclick=home;
+}
+home();
+</script>
 </body>
 </html>
