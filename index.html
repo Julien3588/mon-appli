@@ -9,13 +9,15 @@
       --bg: #0b1020;
       --surface: #131b33;
       --surface-2: #1a2444;
+      --surface-3: #222f58;
       --text: #eef2ff;
       --muted: #9aa7cc;
       --accent: #6366f1;
       --accent-hover: #4f46e5;
       --success: #10b981;
       --danger: #ef4444;
-      --border: rgba(255, 255, 255, 0.09);
+      --warning: #f59e0b;
+      --border: rgba(255, 255, 255, 0.1);
       --radius: 16px;
     }
 
@@ -30,12 +32,12 @@
       background: radial-gradient(circle at top right, #1d2754, var(--bg) 55%);
       color: var(--text);
       min-height: 100vh;
-      padding: 24px 16px 48px;
+      padding: 24px 16px 56px;
       line-height: 1.5;
     }
 
     .app {
-      max-width: 780px;
+      max-width: 820px;
       margin: 0 auto;
     }
 
@@ -45,11 +47,11 @@
       justify-content: space-between;
       align-items: center;
       gap: 16px;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
 
     .brand h1 {
-      font-size: 1.65rem;
+      font-size: 1.7rem;
       font-weight: 800;
       letter-spacing: -0.02em;
     }
@@ -62,11 +64,12 @@
     .stats-pill {
       background: var(--surface);
       border: 1px solid var(--border);
-      padding: 10px 16px;
+      padding: 10px 18px;
       border-radius: 999px;
       font-weight: 600;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       display: flex;
+      flex-wrap: wrap;
       gap: 14px;
     }
 
@@ -74,28 +77,40 @@
       color: #a5b4fc;
     }
 
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      background: rgba(19, 27, 51, 0.72);
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      border-radius: var(--radius);
+    }
+
     .subjects {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 20px;
     }
 
     .subject-btn {
-      background: var(--surface);
+      background: var(--surface-2);
       color: var(--muted);
       border: 1px solid var(--border);
-      padding: 8px 14px;
+      padding: 7px 13px;
       border-radius: 999px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.18s ease;
+      transition: all 0.16s ease;
     }
 
     .subject-btn:hover {
       color: var(--text);
-      border-color: rgba(165, 180, 252, 0.4);
+      border-color: rgba(165, 180, 252, 0.45);
     }
 
     .subject-btn.active {
@@ -105,13 +120,48 @@
       box-shadow: 0 8px 20px -6px rgba(99, 102, 241, 0.65);
     }
 
+    .session-opts {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .session-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .count-btn {
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .count-btn:hover {
+      color: var(--text);
+    }
+
+    .count-btn.active {
+      background: rgba(99, 102, 241, 0.25);
+      border-color: #818cf8;
+      color: #e0e7ff;
+    }
+
     .progress-wrap {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 999px;
       height: 10px;
       overflow: hidden;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .progress-bar {
@@ -135,6 +185,7 @@
       align-items: center;
       margin-bottom: 14px;
       gap: 12px;
+      flex-wrap: wrap;
     }
 
     .badge {
@@ -157,7 +208,7 @@
     }
 
     .question {
-      font-size: 1.25rem;
+      font-size: 1.24rem;
       font-weight: 700;
       margin-bottom: 22px;
     }
@@ -184,6 +235,7 @@
     }
 
     .option-btn:hover:not(:disabled) {
+      background: var(--surface-3);
       border-color: #818cf8;
       transform: translateX(3px);
     }
@@ -260,20 +312,38 @@
     .footer-actions {
       margin-top: 22px;
       display: flex;
-      justify-content: flex-end;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
       gap: 12px;
+    }
+
+    .shortcut-hint {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 20px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.12s ease, opacity 0.18s ease;
     }
 
     .btn-primary {
       background: var(--accent);
       color: #fff;
-      border: none;
-      border-radius: 12px;
-      padding: 12px 22px;
-      font-size: 0.98rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.18s ease, transform 0.12s ease;
     }
 
     .btn-primary:hover:not(:disabled) {
@@ -286,9 +356,19 @@
       cursor: not-allowed;
     }
 
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-3);
+    }
+
     .result-box {
       text-align: center;
-      padding: 12px 0;
+      padding: 10px 0;
     }
 
     .score-big {
@@ -302,8 +382,58 @@
 
     .result-msg {
       color: var(--muted);
-      margin-bottom: 24px;
+      margin-bottom: 22px;
       font-size: 1.05rem;
+    }
+
+    .review-list {
+      text-align: left;
+      margin-top: 26px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .review-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--success);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .review-item.ko {
+      border-left-color: var(--danger);
+    }
+
+    .review-q {
+      font-weight: 700;
+      margin-bottom: 6px;
+      font-size: 0.98rem;
+    }
+
+    .review-ans {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .review-ans strong.ok-txt {
+      color: #34d399;
+    }
+
+    .review-ans strong.ko-txt {
+      color: #f87171;
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        padding: 20px;
+      }
+      .question {
+        font-size: 1.1rem;
+      }
+      .shortcut-hint {
+        display: none;
+      }
     }
   </style>
 </head>
@@ -315,12 +445,21 @@
         <p>Révise toutes les matières avec correction expliquée</p>
       </div>
       <div class="stats-pill">
-        <span>Score : <strong id="score-val">0</strong></span>
+        <span>Score : <strong id="score-val">0 / 0</strong></span>
         <span>Série : <strong id="streak-val">0</strong></span>
+        <span>Record : <strong id="best-val">0</strong></span>
       </div>
     </header>
 
-    <nav class="subjects" id="subject-filters" aria-label="Choisir une matière"></nav>
+    <section class="controls-bar" aria-label="Paramètres du quiz">
+      <nav class="subjects" id="subject-filters" aria-label="Choisir une matière"></nav>
+      <div class="session-opts">
+        <span class="session-label">Questions :</span>
+        <button class="count-btn" data-count="10">10</button>
+        <button class="count-btn" data-count="20">20</button>
+        <button class="count-btn active" data-count="all">Toutes</button>
+      </div>
+    </section>
 
     <div class="progress-wrap">
       <div class="progress-bar" id="progress-bar"></div>
@@ -331,13 +470,13 @@
 
   <script>
     const QUESTIONS = [
-      // MATHÉMATIQUES
+      // MATHÉMATIQUES (6)
       {
         subject: "Maths",
         question: "Quelle est la forme factorisée de x² - 9 ?",
         options: ["(x - 3)²", "(x - 3)(x + 3)", "(x + 9)(x - 1)", "x(x - 9)"],
         answer: 1,
-        explanation: "C'est une identité remarquable a² - b² = (a - b)(a + b) avec a = x et b = 3."
+        explanation: "Identité remarquable a² - b² = (a - b)(a + b) avec a = x et b = 3."
       },
       {
         subject: "Maths",
@@ -353,8 +492,29 @@
         answer: 1,
         explanation: "On résout 2x + 1 = 7 → 2x = 6 → x = 3."
       },
+      {
+        subject: "Maths",
+        question: "Un article à 80 € bénéficie d'une baisse de 15 %. Quel est son nouveau prix ?",
+        options: ["65 €", "68 €", "72 €", "12 €"],
+        answer: 1,
+        explanation: "15 % de 80 = 12 € de réduction. Nouveau prix : 80 - 12 = 68 € (ou 80 × 0,85 = 68)."
+      },
+      {
+        subject: "Maths",
+        question: "Quelle est la médiane de la série de notes suivante : 7, 10, 12, 14, 17 ?",
+        options: ["10", "12", "12,4", "14"],
+        answer: 1,
+        explanation: "La série est déjà ordonnée et compte 5 valeurs : la 3e valeur (12) partage la série en deux parts égales."
+      },
+      {
+        subject: "Maths",
+        question: "Quelle est la probabilité d'obtenir un nombre pair en lançant un dé cubique équilibré à 6 faces ?",
+        options: ["1/6", "1/3", "1/2", "2/3"],
+        answer: 2,
+        explanation: "Les issues paires sont 2, 4 et 6 (3 issues favorables sur 6 issues possibles) : 3/6 = 1/2."
+      },
 
-      // FRANÇAIS
+      // FRANÇAIS (6)
       {
         subject: "Français",
         question: "Quel temps est utilisé dans « Si j'avais révisé plus tôt, j'aurais réussi » ?",
@@ -381,8 +541,34 @@
         answer: 1,
         explanation: "« Qu' » remplace « la lettre » : il a écrit quoi ? La lettre → COD."
       },
+      {
+        subject: "Français",
+        question: "Quel est le mode du verbe dans « Il faut que tu viennes demain » ?",
+        options: ["Indicatif", "Conditionnel", "Subjonctif", "Impératif"],
+        answer: 2,
+        explanation: "Après « il faut que » exprimant une nécessité ou une obligation, on emploie le subjonctif (« que tu viennes »)."
+      },
+      {
+        subject: "Français",
+        question: "Quelle figure de style correspond à « une obscure clarté » ?",
+        options: ["Une anaphore", "Un oxymore", "Une litote", "Une personnification"],
+        answer: 1,
+        explanation: "L'oxymore réunit deux mots de sens contradictoires (« obscure » et « clarté ») dans un même groupe."
+      },
+      {
+        subject: "Français",
+        question: "Dans la phrase « Les pommes que j'ai cueillies sont mûres », pourquoi « cueillies » prend-il -ies ?",
+        options: [
+          "Parce qu'il s'accorde avec le sujet « Les pommes »",
+          "Parce que le COD « que » (les pommes) est placé avant le verbe « avoir »",
+          "Parce que c'est un participe présent",
+          "Parce qu'il s'accorde avec « j' »"
+        ],
+        answer: 1,
+        explanation: "Avec l'auxiliaire avoir, le participe passé s'accorde avec le COD si celui-ci est placé avant le verbe (« que » = les pommes, féminin pluriel)."
+      },
 
-      // HISTOIRE-GÉO
+      // HISTOIRE-GÉO (6)
       {
         subject: "Histoire-Géo",
         question: "Quel événement marque le début de la Première Guerre mondiale en 1914 ?",
@@ -419,8 +605,34 @@
         answer: 1,
         explanation: "La Constitution de 1946 instaure la IVe République et consacre de nouveaux droits sociaux."
       },
+      {
+        subject: "Histoire-Géo",
+        question: "En quelle année le droit de vote est-il accordé aux femmes en France ?",
+        options: ["1919", "1936", "1944", "1958"],
+        answer: 2,
+        explanation: "L'ordonnance du 21 avril 1944 accorde le droit de vote et d'éligibilité aux femmes (elles votent dès 1945)."
+      },
+      {
+        subject: "Histoire-Géo",
+        question: "Quel est l'objectif principal de la politique d'aménagement du territoire en France ?",
+        options: [
+          "Concentrer toute la population à Paris",
+          "Réduire les inégalités entre les territoires et favoriser leur attractivité",
+          "Supprimer les départements d'outre-mer",
+          "Interdire les transports ferroviaires"
+        ],
+        answer: 1,
+        explanation: "L'aménagement du territoire vise à réduire les déséquilibres régionaux et à relier les espaces (transports, numérique, services)."
+      },
+      {
+        subject: "Histoire-Géo",
+        question: "Qui dirige le gouvernement de Vichy en France à partir de juillet 1940 ?",
+        options: ["Charles de Gaulle", "Léon Blum", "Philippe Pétain", "Jean Moulin"],
+        answer: 2,
+        explanation: "Le maréchal Pétain obtient les pleins pouvoirs en juillet 1940 et instaure l'État français à Vichy, qui mène une politique de collaboration."
+      },
 
-      // SVT
+      // SVT (6)
       {
         subject: "SVT",
         question: "Où se trouve l'information génétique dans une cellule eucaryote ?",
@@ -442,8 +654,39 @@
         answer: 1,
         explanation: "La tuberculose est causée par une bactérie (Mycobacterium tuberculosis), soignée par antibiotiques."
       },
+      {
+        subject: "SVT",
+        question: "Quel mécanisme permet à des espèces de se transformer au fil des générations sous l'effet de l'environnement ?",
+        options: ["La sélection naturelle", "La photosynthèse", "La fermentation", "La transpiration"],
+        answer: 0,
+        explanation: "La sélection naturelle favorise les individus porteurs de caractères avantageux pour survivre et se reproduire dans un milieu donné."
+      },
+      {
+        subject: "SVT",
+        question: "Quel rôle jouent les lymphocytes B lors d'une réponse immunitaire adaptative ?",
+        options: [
+          "Ils transportent le dioxygène dans le sang",
+          "Ils fabriquent des anticorps spécifiques d'un antigène",
+          "Ils assurent la coagulation du sang",
+          "Ils réalisent la digestion des lipides"
+        ],
+        answer: 1,
+        explanation: "Les lymphocytes B produisent des anticorps qui neutralisent spécifiquement l'antigène reconnu."
+      },
+      {
+        subject: "SVT",
+        question: "Quel phénomène géologique se produit à la frontière de deux plaques lithosphériques qui convergent ?",
+        options: [
+          "La formation d'une dorsale océanique uniquement",
+          "Des séismes, du volcanisme et parfois la formation de chaînes de montagnes",
+          "La disparition de la gravité terrestre",
+          "L'arrêt de la rotation de la Terre"
+        ],
+        answer: 1,
+        explanation: "La convergence des plaques (collision ou subduction) provoque des contraintes importantes, des séismes, du volcanisme et des reliefs."
+      },
 
-      // PHYSIQUE-CHIMIE
+      // PHYSIQUE-CHIMIE (6)
       {
         subject: "Physique-Chimie",
         question: "Quelle est l'unité légale de la tension électrique dans le Système international ?",
@@ -465,8 +708,34 @@
         answer: 2,
         explanation: "La vitesse moyenne est égale à la distance parcourue divisée par la durée du parcours : v = d / t."
       },
+      {
+        subject: "Physique-Chimie",
+        question: "Quelle est la valeur du pH d'une solution aqueuse neutre à 25 °C ?",
+        options: ["0", "7", "14", "1"],
+        answer: 1,
+        explanation: "À 25 °C, une solution est neutre pour pH = 7, acide si pH < 7 et basique si pH > 7."
+      },
+      {
+        subject: "Physique-Chimie",
+        question: "Quelle est la formule de la puissance électrique P en fonction de la tension U et de l'intensité I ?",
+        options: ["P = U / I", "P = U + I", "P = U × I", "P = I / U"],
+        answer: 2,
+        explanation: "La puissance électrique (en watts, W) vaut le produit de la tension (en volts, V) par l'intensité (en ampères, A) : P = U × I."
+      },
+      {
+        subject: "Physique-Chimie",
+        question: "Lors d'une transformation chimique, que se conserve toujours ?",
+        options: [
+          "L'état physique de toutes les espèces",
+          "La masse totale et le nombre d'atomes de chaque élément",
+          "Le volume du mélange",
+          "La température du système"
+        ],
+        answer: 1,
+        explanation: "Au cours d'une réaction chimique, les atomes se réarrangent mais se conservent (en nombre et en nature), d'où la conservation de la masse."
+      },
 
-      // ANGLAIS
+      // ANGLAIS (6)
       {
         subject: "Anglais",
         question: "Complète : « She ___ in London since 2021. »",
@@ -480,168 +749,50 @@
         options: ["Improve", "Avoid", "Require", "Waste"],
         answer: 0,
         explanation: "« To improve » signifie améliorer (avoid = éviter, require = exiger/nécessiter, waste = gaspiller)."
+      },
+      {
+        subject: "Anglais",
+        question: "Complète : « If it rains tomorrow, we ___ at home. »",
+        options: ["stay", "will stay", "stayed", "would stay"],
+        answer: 1,
+        explanation: "Dans une phrase conditionnelle probable (if + présent simple), la proposition principale prend le futur avec « will »."
+      },
+      {
+        subject: "Anglais",
+        question: "Quel est le prétérit irrégulier du verbe « to buy » ?",
+        options: ["Buyed", "Bought", "Brought", "Buy"],
+        answer: 1,
+        explanation: "Le prétérit de « to buy » (acheter) est « bought » (à ne pas confondre avec « brought », prétérit de « to bring » = apporter)."
+      },
+      {
+        subject: "Anglais",
+        question: "Quel mot interrogatif utilise-t-on pour demander « combien de temps » ou « depuis quand » ?",
+        options: ["How many", "How long", "Whose", "Which"],
+        answer: 1,
+        explanation: "« How long » sert à demander une durée ou depuis combien de temps quelque chose dure."
+      },
+      {
+        subject: "Anglais",
+        question: "Complète : « This movie is ___ than the book. »",
+        options: ["more interesting", "most interesting", "interestingest", "as interesting"],
+        answer: 0,
+        explanation: "Avec un adjectif long (« interesting ») et « than », le comparatif de supériorité se forme avec « more + adjectif + than »."
       }
     ];
 
     const SUBJECTS = ["Toutes", "Maths", "Français", "Histoire-Géo", "SVT", "Physique-Chimie", "Anglais"];
+    const BEST_KEY = "brevet_quiz_best_streak_v1";
 
     let selectedSubject = "Toutes";
-    let pool = [...QUESTIONS];
+    let sessionLimit = "all";
+    let pool = [];
     let currentIndex = 0;
     let score = 0;
     let streak = 0;
+    let bestStreak = Number(localStorage.getItem(BEST_KEY) || 0);
     let answered = false;
+    let history = [];
 
     const filtersEl = document.getElementById("subject-filters");
-    const cardEl = document.getElementById("quiz-card");
-    const scoreEl = document.getElementById("score-val");
-    const streakEl = document.getElementById("streak-val");
-    const progressEl = document.getElementById("progress-bar");
-
-    function shuffle(arr) {
-      const copy = [...arr];
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
-      return copy;
-    }
-
-    function renderFilters() {
-      filtersEl.innerHTML = "";
-      SUBJECTS.forEach((subj) => {
-        const btn = document.createElement("button");
-        btn.className = "subject-btn" + (subj === selectedSubject ? " active" : "");
-        btn.textContent = subj;
-        btn.addEventListener("click", () => startQuiz(subj));
-        filtersEl.appendChild(btn);
-      });
-    }
-
-    function startQuiz(subject = "Toutes") {
-      selectedSubject = subject;
-      const filtered = subject === "Toutes"
-        ? QUESTIONS
-        : QUESTIONS.filter((q) => q.subject === subject);
-
-      pool = shuffle(filtered);
-      currentIndex = 0;
-      score = 0;
-      streak = 0;
-      answered = false;
-
-      updateStats();
-      renderFilters();
-      renderQuestion();
-    }
-
-    function updateStats() {
-      scoreEl.textContent = `${score} / ${pool.length}`;
-      streakEl.textContent = streak;
-      const pct = pool.length ? (currentIndex / pool.length) * 100 : 0;
-      progressEl.style.width = `${pct}%`;
-    }
-
-    function renderQuestion() {
-      answered = false;
-      updateStats();
-
-      if (currentIndex >= pool.length) {
-        renderResult();
-        return;
-      }
-
-      const q = pool[currentIndex];
-      const letters = ["A", "B", "C", "D"];
-
-      cardEl.innerHTML = `
-        <div class="meta-row">
-          <span class="badge">${q.subject}</span>
-          <span class="q-counter">Question ${currentIndex + 1} sur ${pool.length}</span>
-        </div>
-        <div class="question">${q.question}</div>
-        <div class="options" id="options-list"></div>
-        <div class="feedback" id="feedback-box">
-          <div class="feedback-title" id="feedback-title"></div>
-          <div class="feedback-text">${q.explanation}</div>
-        </div>
-        <div class="footer-actions">
-          <button class="btn-primary" id="next-btn" disabled>
-            ${currentIndex + 1 === pool.length ? "Voir mon bilan" : "Question suivante"}
-          </button>
-        </div>
-      `;
-
-      const optionsList = document.getElementById("options-list");
-      q.options.forEach((optText, idx) => {
-        const btn = document.createElement("button");
-        btn.className = "option-btn";
-        btn.innerHTML = `<span class="option-key">${letters[idx]}</span><span>${optText}</span>`;
-        btn.addEventListener("click", () => handleAnswer(idx));
-        optionsList.appendChild(btn);
-      });
-
-      document.getElementById("next-btn").addEventListener("click", () => {
-        currentIndex++;
-        renderQuestion();
-      });
-    }
-
-    function handleAnswer(selectedIdx) {
-      if (answered) return;
-      answered = true;
-
-      const q = pool[currentIndex];
-      const allBtns = document.querySelectorAll(".option-btn");
-      const feedbackBox = document.getElementById("feedback-box");
-      const feedbackTitle = document.getElementById("feedback-title");
-      const nextBtn = document.getElementById("next-btn");
-
-      allBtns.forEach((btn) => (btn.disabled = true));
-
-      const isCorrect = selectedIdx === q.answer;
-      allBtns[q.answer].classList.add("correct");
-
-      if (isCorrect) {
-        score++;
-        streak++;
-        feedbackBox.classList.add("show", "ok");
-        feedbackTitle.textContent = "Bien joué ! Bonne réponse.";
-      } else {
-        streak = 0;
-        allBtns[selectedIdx].classList.add("wrong");
-        feedbackBox.classList.add("show", "ko");
-        feedbackTitle.textContent = "Pas tout à fait...";
-      }
-
-      updateStats();
-      nextBtn.disabled = false;
-    }
-
-    function renderResult() {
-      progressEl.style.width = "100%";
-      const ratio = pool.length ? score / pool.length : 0;
-
-      let message = "Continue tes révisions, chaque question te rapproche du brevet !";
-      if (ratio >= 0.8) {
-        message = "Excellent niveau ! Tu maîtrises très bien ces notions de 3e.";
-      } else if (ratio >= 0.5) {
-        message = "Bon travail ! Relis les explications des questions ratées pour progresser encore.";
-      }
-
-      cardEl.innerHTML = `
-        <div class="result-box">
-          <span class="badge">${selectedSubject}</span>
-          <div class="score-big">${score} / ${pool.length}</div>
-          <p class="result-msg">${message}</p>
-          <button class="btn-primary" id="replay-btn">Rejouer une nouvelle série</button>
-        </div>
-      `;
-
-      document.getElementById("replay-btn").addEventListener("click", () => startQuiz(selectedSubject));
-    }
-
-    startQuiz("Toutes");
-  </script>
-</body>
-</html>
+    const countBtns = document.querySelectorAll(".count-btn");
+    const cardEl = document.getElementById("quiz-card
