@@ -1,1 +1,647 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz Brevet 3e — Révisions Multi-Matières</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #131b33;
+      --surface-2: #1a2444;
+      --text: #eef2ff;
+      --muted: #9aa7cc;
+      --accent: #6366f1;
+      --accent-hover: #4f46e5;
+      --success: #10b981;
+      --danger: #ef4444;
+      --border: rgba(255, 255, 255, 0.09);
+      --radius: 16px;
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #1d2754, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 16px 48px;
+      line-height: 1.5;
+    }
+
+    .app {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .brand h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .stats-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      display: flex;
+      gap: 14px;
+    }
+
+    .stats-pill span strong {
+      color: #a5b4fc;
+    }
+
+    .subjects {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .subject-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .subject-btn:hover {
+      color: var(--text);
+      border-color: rgba(165, 180, 252, 0.4);
+    }
+
+    .subject-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      box-shadow: 0 8px 20px -6px rgba(99, 102, 241, 0.65);
+    }
+
+    .progress-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      height: 10px;
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #6366f1, #22d3ee);
+      transition: width 0.3s ease;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 12px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(99, 102, 241, 0.16);
+      color: #c7d2fe;
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .q-counter {
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .question {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 22px;
+    }
+
+    .options {
+      display: grid;
+      gap: 12px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.18s ease, background 0.18s ease;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: #818cf8;
+      transform: translateX(3px);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-key {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .option-btn.correct {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: var(--success);
+      color: #d1fae5;
+    }
+
+    .option-btn.correct .option-key {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .option-btn.wrong {
+      background: rgba(239, 68, 68, 0.18);
+      border-color: var(--danger);
+      color: #fee2e2;
+    }
+
+    .option-btn.wrong .option-key {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .feedback {
+      margin-top: 20px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border-left: 4px solid var(--accent);
+      display: none;
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .feedback.ok {
+      border-left-color: var(--success);
+    }
+
+    .feedback.ko {
+      border-left-color: var(--danger);
+    }
+
+    .feedback-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .feedback-text {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .footer-actions {
+      margin-top: 22px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 22px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.12s ease;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .result-box {
+      text-align: center;
+      padding: 12px 0;
+    }
+
+    .score-big {
+      font-size: 3rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #818cf8, #22d3ee);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 10px 0;
+    }
+
+    .result-msg {
+      color: var(--muted);
+      margin-bottom: 24px;
+      font-size: 1.05rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <h1>Quiz Brevet 3e</h1>
+        <p>Révise toutes les matières avec correction expliquée</p>
+      </div>
+      <div class="stats-pill">
+        <span>Score : <strong id="score-val">0</strong></span>
+        <span>Série : <strong id="streak-val">0</strong></span>
+      </div>
+    </header>
+
+    <nav class="subjects" id="subject-filters" aria-label="Choisir une matière"></nav>
+
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+
+    <main class="card" id="quiz-card"></main>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+      // MATHÉMATIQUES
+      {
+        subject: "Maths",
+        question: "Quelle est la forme factorisée de x² - 9 ?",
+        options: ["(x - 3)²", "(x - 3)(x + 3)", "(x + 9)(x - 1)", "x(x - 9)"],
+        answer: 1,
+        explanation: "C'est une identité remarquable a² - b² = (a - b)(a + b) avec a = x et b = 3."
+      },
+      {
+        subject: "Maths",
+        question: "Dans un triangle rectangle, si l'hypoténuse mesure 10 cm et un côté mesure 6 cm, combien mesure le troisième côté ?",
+        options: ["4 cm", "8 cm", "12 cm", "√136 cm"],
+        answer: 1,
+        explanation: "D'après le théorème de Pythagore : 6² + c² = 10² → 36 + c² = 100 → c² = 64 → c = 8 cm."
+      },
+      {
+        subject: "Maths",
+        question: "Quel est l'antécédent de 7 par la fonction f(x) = 2x + 1 ?",
+        options: ["15", "3", "4", "3,5"],
+        answer: 1,
+        explanation: "On résout 2x + 1 = 7 → 2x = 6 → x = 3."
+      },
+
+      // FRANÇAIS
+      {
+        subject: "Français",
+        question: "Quel temps est utilisé dans « Si j'avais révisé plus tôt, j'aurais réussi » ?",
+        options: [
+          "Plus-que-parfait et conditionnel passé",
+          "Imparfait et conditionnel présent",
+          "Passé simple et futur antérieur",
+          "Subjonctif imparfait et conditionnel passé"
+        ],
+        answer: 0,
+        explanation: "« Avais révisé » est au plus-que-parfait de l'indicatif et « aurais réussi » au conditionnel passé (irréel du passé)."
+      },
+      {
+        subject: "Français",
+        question: "Quelle figure de style caractérise « Ce silence était un poids sur nos épaules » ?",
+        options: ["Une comparaison", "Une métaphore", "Un oxymore", "Une hyperbole"],
+        answer: 1,
+        explanation: "Le silence est assimilé directement à un poids sans outil de comparaison : c'est une métaphore."
+      },
+      {
+        subject: "Français",
+        question: "Dans « La lettre qu'il a écrite est arrivée », quelle est la fonction de « qu' » ?",
+        options: ["Sujet de « a écrite »", "COD de « a écrite »", "Complément du nom", "COI"],
+        answer: 1,
+        explanation: "« Qu' » remplace « la lettre » : il a écrit quoi ? La lettre → COD."
+      },
+
+      // HISTOIRE-GÉO
+      {
+        subject: "Histoire-Géo",
+        question: "Quel événement marque le début de la Première Guerre mondiale en 1914 ?",
+        options: [
+          "La bataille de Verdun",
+          "L'attentat de Sarajevo",
+          "La signature du traité de Versailles",
+          "La révolution russe"
+        ],
+        answer: 1,
+        explanation: "L'assassinat de l'archiduc François-Ferdinand à Sarajevo le 28 juin 1914 déclenche le jeu des alliances."
+      },
+      {
+        subject: "Histoire-Géo",
+        question: "En géographie, qu'appelle-t-on une « aire urbaine » ?",
+        options: [
+          "Uniquement le centre historique d'une ville",
+          "Un espace rural isolé",
+          "Un pôle urbain et sa couronne périurbaine",
+          "Une zone exclusivement industrielle"
+        ],
+        answer: 2,
+        explanation: "Une aire urbaine associe un pôle urbain (ville-centre et banlieue) et sa couronne périurbaine."
+      },
+      {
+        subject: "Histoire-Géo",
+        question: "Quel texte fonde la République en France en 1946 après la Seconde Guerre mondiale ?",
+        options: [
+          "La Charte de l'environnement",
+          "La Constitution de la IVe République",
+          "La Déclaration des droits de l'homme et du citoyen",
+          "L'appel du 18 Juin"
+        ],
+        answer: 1,
+        explanation: "La Constitution de 1946 instaure la IVe République et consacre de nouveaux droits sociaux."
+      },
+
+      // SVT
+      {
+        subject: "SVT",
+        question: "Où se trouve l'information génétique dans une cellule eucaryote ?",
+        options: ["Dans le cytoplasme uniquement", "Dans le noyau (ADN)", "Dans la membrane plasmique", "Dans la paroi"],
+        answer: 1,
+        explanation: "Chez les eucaryotes, l'ADN est principalement enfermé dans le noyau sous forme de chromosomes."
+      },
+      {
+        subject: "SVT",
+        question: "Quel organite produit l'essentiel de l'énergie (ATP) par respiration cellulaire ?",
+        options: ["Le ribosome", "La mitochondrie", "Le chloroplaste", "L'appareil de Golgi"],
+        answer: 1,
+        explanation: "La mitochondrie réalise la respiration cellulaire à partir du glucose et du dioxygène."
+      },
+      {
+        subject: "SVT",
+        question: "Quel type de micro-organisme est responsable de la tuberculose ?",
+        options: ["Un virus", "Une bactérie", "Un champignon microscopique", "Un prion"],
+        answer: 1,
+        explanation: "La tuberculose est causée par une bactérie (Mycobacterium tuberculosis), soignée par antibiotiques."
+      },
+
+      // PHYSIQUE-CHIMIE
+      {
+        subject: "Physique-Chimie",
+        question: "Quelle est l'unité légale de la tension électrique dans le Système international ?",
+        options: ["L'ampère (A)", "L'ohm (Ω)", "Le volt (V)", "Le watt (W)"],
+        answer: 2,
+        explanation: "La tension se mesure en volts (V) avec un voltmètre branché en dérivation."
+      },
+      {
+        subject: "Physique-Chimie",
+        question: "Quelle est la formule chimique de l'ion chlorure ?",
+        options: ["Cl⁺", "Cl⁻", "Cl₂", "NaCl"],
+        answer: 1,
+        explanation: "L'atome de chlore gagne un électron pour devenir l'ion chlorure, noté Cl⁻."
+      },
+      {
+        subject: "Physique-Chimie",
+        question: "Quelle relation lie vitesse (v), distance (d) et durée (t) ?",
+        options: ["v = d × t", "v = t / d", "v = d / t", "v = d + t"],
+        answer: 2,
+        explanation: "La vitesse moyenne est égale à la distance parcourue divisée par la durée du parcours : v = d / t."
+      },
+
+      // ANGLAIS
+      {
+        subject: "Anglais",
+        question: "Complète : « She ___ in London since 2021. »",
+        options: ["lives", "has lived", "lived", "is living"],
+        answer: 1,
+        explanation: "Avec « since + date » et une action qui continue dans le présent, on utilise le present perfect (has + participe passé)."
+      },
+      {
+        subject: "Anglais",
+        question: "Quel mot signifie « améliorer » en anglais ?",
+        options: ["Improve", "Avoid", "Require", "Waste"],
+        answer: 0,
+        explanation: "« To improve » signifie améliorer (avoid = éviter, require = exiger/nécessiter, waste = gaspiller)."
+      }
+    ];
+
+    const SUBJECTS = ["Toutes", "Maths", "Français", "Histoire-Géo", "SVT", "Physique-Chimie", "Anglais"];
+
+    let selectedSubject = "Toutes";
+    let pool = [...QUESTIONS];
+    let currentIndex = 0;
+    let score = 0;
+    let streak = 0;
+    let answered = false;
+
+    const filtersEl = document.getElementById("subject-filters");
+    const cardEl = document.getElementById("quiz-card");
+    const scoreEl = document.getElementById("score-val");
+    const streakEl = document.getElementById("streak-val");
+    const progressEl = document.getElementById("progress-bar");
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function renderFilters() {
+      filtersEl.innerHTML = "";
+      SUBJECTS.forEach((subj) => {
+        const btn = document.createElement("button");
+        btn.className = "subject-btn" + (subj === selectedSubject ? " active" : "");
+        btn.textContent = subj;
+        btn.addEventListener("click", () => startQuiz(subj));
+        filtersEl.appendChild(btn);
+      });
+    }
+
+    function startQuiz(subject = "Toutes") {
+      selectedSubject = subject;
+      const filtered = subject === "Toutes"
+        ? QUESTIONS
+        : QUESTIONS.filter((q) => q.subject === subject);
+
+      pool = shuffle(filtered);
+      currentIndex = 0;
+      score = 0;
+      streak = 0;
+      answered = false;
+
+      updateStats();
+      renderFilters();
+      renderQuestion();
+    }
+
+    function updateStats() {
+      scoreEl.textContent = `${score} / ${pool.length}`;
+      streakEl.textContent = streak;
+      const pct = pool.length ? (currentIndex / pool.length) * 100 : 0;
+      progressEl.style.width = `${pct}%`;
+    }
+
+    function renderQuestion() {
+      answered = false;
+      updateStats();
+
+      if (currentIndex >= pool.length) {
+        renderResult();
+        return;
+      }
+
+      const q = pool[currentIndex];
+      const letters = ["A", "B", "C", "D"];
+
+      cardEl.innerHTML = `
+        <div class="meta-row">
+          <span class="badge">${q.subject}</span>
+          <span class="q-counter">Question ${currentIndex + 1} sur ${pool.length}</span>
+        </div>
+        <div class="question">${q.question}</div>
+        <div class="options" id="options-list"></div>
+        <div class="feedback" id="feedback-box">
+          <div class="feedback-title" id="feedback-title"></div>
+          <div class="feedback-text">${q.explanation}</div>
+        </div>
+        <div class="footer-actions">
+          <button class="btn-primary" id="next-btn" disabled>
+            ${currentIndex + 1 === pool.length ? "Voir mon bilan" : "Question suivante"}
+          </button>
+        </div>
+      `;
+
+      const optionsList = document.getElementById("options-list");
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.innerHTML = `<span class="option-key">${letters[idx]}</span><span>${optText}</span>`;
+        btn.addEventListener("click", () => handleAnswer(idx));
+        optionsList.appendChild(btn);
+      });
+
+      document.getElementById("next-btn").addEventListener("click", () => {
+        currentIndex++;
+        renderQuestion();
+      });
+    }
+
+    function handleAnswer(selectedIdx) {
+      if (answered) return;
+      answered = true;
+
+      const q = pool[currentIndex];
+      const allBtns = document.querySelectorAll(".option-btn");
+      const feedbackBox = document.getElementById("feedback-box");
+      const feedbackTitle = document.getElementById("feedback-title");
+      const nextBtn = document.getElementById("next-btn");
+
+      allBtns.forEach((btn) => (btn.disabled = true));
+
+      const isCorrect = selectedIdx === q.answer;
+      allBtns[q.answer].classList.add("correct");
+
+      if (isCorrect) {
+        score++;
+        streak++;
+        feedbackBox.classList.add("show", "ok");
+        feedbackTitle.textContent = "Bien joué ! Bonne réponse.";
+      } else {
+        streak = 0;
+        allBtns[selectedIdx].classList.add("wrong");
+        feedbackBox.classList.add("show", "ko");
+        feedbackTitle.textContent = "Pas tout à fait...";
+      }
+
+      updateStats();
+      nextBtn.disabled = false;
+    }
+
+    function renderResult() {
+      progressEl.style.width = "100%";
+      const ratio = pool.length ? score / pool.length : 0;
+
+      let message = "Continue tes révisions, chaque question te rapproche du brevet !";
+      if (ratio >= 0.8) {
+        message = "Excellent niveau ! Tu maîtrises très bien ces notions de 3e.";
+      } else if (ratio >= 0.5) {
+        message = "Bon travail ! Relis les explications des questions ratées pour progresser encore.";
+      }
+
+      cardEl.innerHTML = `
+        <div class="result-box">
+          <span class="badge">${selectedSubject}</span>
+          <div class="score-big">${score} / ${pool.length}</div>
+          <p class="result-msg">${message}</p>
+          <button class="btn-primary" id="replay-btn">Rejouer une nouvelle série</button>
+        </div>
+      `;
+
+      document.getElementById("replay-btn").addEventListener("click", () => startQuiz(selectedSubject));
+    }
+
+    startQuiz("Toutes");
+  </script>
+</body>
+</html>
