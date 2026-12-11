@@ -3,112 +3,397 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Roue de la chance</title>
+<title>Lucky Wheel - Roue de la chance</title>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap');
+
 * {
     box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 body {
-    margin: 0;
     min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    font-family: 'Outfit', Arial, sans-serif;
     color: white;
+    background:
+        radial-gradient(ellipse at 50% 35%, #263b70 0%, #111a36 45%, #080d1b 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    padding: 25px 15px;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    background: #6545ff;
+    filter: blur(180px);
+    opacity: .18;
+    top: -180px;
+    left: -150px;
+    pointer-events: none;
+}
+
+.container {
+    width: 100%;
+    max-width: 700px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.tag {
+    display: inline-block;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.15);
+    padding: 8px 18px;
+    border-radius: 30px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #b9c9ff;
+    margin-bottom: 15px;
 }
 
 h1 {
-    font-size: 35px;
-    margin-bottom: 30px;
+    font-size: clamp(32px, 7vw, 55px);
+    font-weight: 900;
+    letter-spacing: -2px;
+    background: linear-gradient(90deg, #fff, #a9baff, #d6a8ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
 }
 
-.wheel-container {
+.subtitle {
+    color: #a7b3d3;
+    margin-top: 8px;
+    margin-bottom: 30px;
+    font-size: 15px;
+}
+
+.wheel-area {
     position: relative;
-    width: 340px;
-    height: 340px;
+    width: min(85vw, 440px);
+    aspect-ratio: 1;
+    margin: 0 auto;
+    cursor: pointer;
+    filter: drop-shadow(0 15px 25px rgba(0,0,0,.4));
+}
+
+.wheel-frame {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    padding: 10px;
+    background: linear-gradient(135deg, #fff3bd, #f3ad36, #fff1a7, #ad6818);
+    box-shadow:
+        0 0 0 5px rgba(255,255,255,.08),
+        0 0 35px rgba(255,190,65,.2);
 }
 
 canvas {
     width: 100%;
     height: 100%;
     border-radius: 50%;
-    box-shadow: 0 0 25px rgba(0,0,0,0.3);
+    display: block;
 }
 
 .pointer {
     position: absolute;
-    top: -12px;
+    top: -14px;
     left: 50%;
     transform: translateX(-50%);
+    z-index: 5;
     width: 0;
     height: 0;
-    border-left: 18px solid transparent;
-    border-right: 18px solid transparent;
-    border-top: 35px solid #fff;
-    z-index: 2;
+    border-left: 23px solid transparent;
+    border-right: 23px solid transparent;
+    border-top: 45px solid #fff;
+    filter: drop-shadow(0 4px 5px rgba(0,0,0,.5));
 }
 
-button {
-    margin-top: 35px;
-    padding: 16px 45px;
+.pointer::after {
+    content: "";
+    position: absolute;
+    top: -44px;
+    left: -10px;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-top: 19px solid #ffbd38;
+}
+
+.center-button {
+    position: absolute;
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 4;
+    border: 5px solid #fff1bd;
+    background: linear-gradient(145deg, #ffdb70, #f49b20);
+    box-shadow: 0 5px 15px rgba(0,0,0,.4),
+                inset 0 3px 5px rgba(255,255,255,.5);
+    color: #45250b;
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: transform .2s, filter .2s;
+}
+
+.center-button:hover {
+    transform: translate(-50%, -50%) scale(1.1);
+    filter: brightness(1.15);
+}
+
+.center-button:disabled {
+    cursor: wait;
+    opacity: .8;
+}
+
+.controls {
+    margin-top: 32px;
+}
+
+.spin-button {
+    padding: 17px 55px;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #ffdb65, #ff9f26);
+    color: #48280b;
+    font-family: inherit;
+    font-weight: 900;
+    font-size: 19px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    box-shadow: 0 6px 25px rgba(255,170,35,.25);
+    transition: .2s;
+}
+
+.spin-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(255,170,35,.4);
+}
+
+.spin-button:disabled {
+    opacity: .6;
+    cursor: wait;
+    transform: none;
+}
+
+.hint {
+    margin-top: 13px;
+    color: #8797bb;
+    font-size: 13px;
+}
+
+.result {
+    margin: 25px auto 0;
+    min-height: 65px;
+    max-width: 440px;
+    padding: 17px;
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 16px;
+    color: #dce5ff;
+    font-size: 17px;
+}
+
+.result strong {
+    color: #ffce63;
+}
+
+.footer {
+    margin-top: 30px;
+    color: #677795;
+    font-size: 12px;
+}
+
+/* Fenêtre de victoire */
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(3,7,20,.85);
+    backdrop-filter: blur(8px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 20;
+    padding: 20px;
+}
+
+.overlay.show {
+    display: flex;
+    animation: fadeIn .3s ease;
+}
+
+.popup {
+    background: linear-gradient(145deg, #243766, #111b38);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 25px;
+    padding: 40px 25px;
+    width: 100%;
+    max-width: 390px;
+    box-shadow: 0 20px 70px rgba(0,0,0,.5);
+    animation: popIn .4s ease;
+}
+
+.trophy {
+    font-size: 65px;
+    margin-bottom: 10px;
+}
+
+.popup h2 {
+    font-size: 29px;
+    margin-bottom: 15px;
+}
+
+.prize {
+    color: #ffcf65;
+    font-size: 27px;
+    font-weight: 900;
+    margin: 20px 0;
+    overflow-wrap: anywhere;
+}
+
+.close-button {
     border: none;
     border-radius: 30px;
-    background: #ffcc00;
-    color: #222;
-    font-size: 20px;
-    font-weight: bold;
+    background: linear-gradient(135deg, #ffdb65, #ff9f26);
+    color: #48280b;
+    font-family: inherit;
+    font-weight: 900;
+    font-size: 16px;
+    padding: 14px 35px;
     cursor: pointer;
-    transition: 0.2s;
+    margin-top: 10px;
 }
 
-button:hover {
-    transform: scale(1.08);
-    background: #ffe066;
+/* Confettis */
+
+.confetti {
+    position: fixed;
+    top: -20px;
+    width: 9px;
+    height: 14px;
+    z-index: 30;
+    pointer-events: none;
+    animation: fall linear forwards;
 }
 
-button:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
 }
 
-#result {
-    margin-top: 25px;
-    font-size: 25px;
-    font-weight: bold;
-    text-align: center;
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes popIn {
+    from { transform: scale(.7); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+@media(max-width: 480px) {
+    .wheel-area {
+        width: min(88vw, 370px);
+    }
+
+    .center-button {
+        width: 72px;
+        height: 72px;
+        font-size: 17px;
+    }
+
+    .spin-button {
+        padding: 15px 40px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<h1>🎡 Roue de la chance</h1>
+<div class="container">
 
-<div class="wheel-container">
-    <div class="pointer"></div>
-    <canvas id="wheel" width="600" height="600"></canvas>
+    <div class="tag">✨ JEU DE HASARD ✨</div>
+
+    <h1>ROUE DE LA CHANCE</h1>
+
+    <p class="subtitle">
+        Tente ta chance et découvre ce que tu vas gagner !
+    </p>
+
+    <div class="wheel-area" id="wheelArea">
+
+        <div class="pointer"></div>
+
+        <div class="wheel-frame">
+            <canvas id="wheel" width="800" height="800"></canvas>
+        </div>
+
+        <button class="center-button" id="centerButton">
+            SPIN
+        </button>
+
+    </div>
+
+    <div class="controls">
+        <button class="spin-button" id="spinButton">
+            🎡 TOURNER LA ROUE
+        </button>
+
+        <p class="hint">Clique sur la roue ou sur le bouton pour jouer</p>
+    </div>
+
+    <div class="result" id="result">
+        🍀 Bonne chance ! Le prochain gagnant, c'est peut-être toi !
+    </div>
+
+    <div class="footer">
+        ✨ LUCKY WHEEL • À TOI DE JOUER ✨
+    </div>
+
 </div>
 
-<button id="spin">TOURNER !</button>
+<!-- Fenêtre de résultat -->
 
-<div id="result">Bonne chance ! 🍀</div>
+<div class="overlay" id="overlay">
+    <div class="popup">
+        <div class="trophy">🏆</div>
+        <h2>FÉLICITATIONS !</h2>
+        <p>La roue a choisi ton résultat :</p>
+        <div class="prize" id="prize"></div>
+        <button class="close-button" id="closeButton">
+            SUPER ! 🎉
+        </button>
+    </div>
+</div>
 
 <script>
-const canvas = document.getElementById("wheel");
-const ctx = canvas.getContext("2d");
-const spinButton = document.getElementById("spin");
-const result = document.getElementById("result");
+
+// ===================================
+// MODIFIE TES LOTS ICI
+// ===================================
 
 const prizes = [
     "10% de réduction",
     "Perdu !",
     "20% de réduction",
-    "Cadeau 🎁",
+    "Un cadeau 🎁",
     "Rejouer !",
     "50% de réduction",
     "Dommage !",
@@ -116,115 +401,269 @@ const prizes = [
 ];
 
 const colors = [
-    "#FF595E",
-    "#1982C4",
-    "#FFCA3A",
-    "#6A4C93",
-    "#8AC926",
-    "#FF924C",
-    "#4361EE",
-    "#F72585"
+    "#FF5252",
+    "#2879DB",
+    "#FFB52E",
+    "#8145C7",
+    "#18A879",
+    "#F06B32",
+    "#3955C9",
+    "#D83E9A"
 ];
 
-const center = 300;
-const radius = 285;
-const arc = (2 * Math.PI) / prizes.length;
+// ===================================
+// INITIALISATION
+// ===================================
+
+const canvas = document.getElementById("wheel");
+const ctx = canvas.getContext("2d");
+
+const wheelArea = document.getElementById("wheelArea");
+const spinButton = document.getElementById("spinButton");
+const centerButton = document.getElementById("centerButton");
+const result = document.getElementById("result");
+
+const overlay = document.getElementById("overlay");
+const prizeElement = document.getElementById("prize");
+const closeButton = document.getElementById("closeButton");
+
+const center = 400;
+const radius = 385;
+const arc = (Math.PI * 2) / prizes.length;
 
 let rotation = 0;
 let spinning = false;
 
+// ===================================
+// DESSIN DE LA ROUE
+// ===================================
+
 function drawWheel() {
-    ctx.clearRect(0, 0, 600, 600);
+
+    ctx.clearRect(0, 0, 800, 800);
 
     prizes.forEach((prize, i) => {
-        const start = rotation + i * arc;
+
+        const start = -Math.PI / 2 + rotation + i * arc;
+        const end = start + arc;
+
+        // Case colorée
 
         ctx.beginPath();
         ctx.moveTo(center, center);
-        ctx.arc(center, center, radius, start, start + arc);
+        ctx.arc(center, center, radius, start, end);
         ctx.closePath();
 
-        ctx.fillStyle = colors[i % colors.length];
+        const gradient = ctx.createLinearGradient(
+            0, 0, 800, 800
+        );
+
+        gradient.addColorStop(0, colors[i % colors.length]);
+        gradient.addColorStop(1, "#161c35");
+
+        ctx.fillStyle = gradient;
         ctx.fill();
 
-        ctx.strokeStyle = "#fff";
-        ctx.lineWidth = 4;
+        ctx.strokeStyle = "rgba(255,255,255,.8)";
+        ctx.lineWidth = 5;
         ctx.stroke();
 
+        // Texte
+
         ctx.save();
+
         ctx.translate(center, center);
         ctx.rotate(start + arc / 2);
 
-        ctx.fillStyle = "#fff";
-        ctx.font = "bold 23px Arial";
         ctx.textAlign = "right";
-        ctx.fillText(prize, radius - 20, 8);
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = "#ffffff";
+        ctx.shadowColor = "rgba(0,0,0,.4)";
+        ctx.shadowBlur = 5;
+
+        let fontSize = prizes.length > 10 ? 22 : 27;
+        ctx.font = `bold ${fontSize}px Arial`;
+
+        let label = prize;
+
+        while (ctx.measureText(label).width > 270 && label.length > 4) {
+            label = label.slice(0, -2) + "…";
+        }
+
+        ctx.fillText(label, radius - 28, 0);
 
         ctx.restore();
+
     });
 
+    // Cercle intérieur
+
     ctx.beginPath();
-    ctx.arc(center, center, 35, 0, 2 * Math.PI);
-    ctx.fillStyle = "#fff";
+    ctx.arc(center, center, 28, 0, Math.PI * 2);
+    ctx.fillStyle = "#ffffff";
     ctx.fill();
-    ctx.strokeStyle = "#333";
-    ctx.lineWidth = 4;
-    ctx.stroke();
+
 }
 
+// ===================================
+// LANCEMENT DE LA ROUE
+// ===================================
+
 function spinWheel() {
-    if (spinning) return;
+
+    if (spinning || prizes.length < 2) return;
 
     spinning = true;
-    spinButton.disabled = true;
-    result.textContent = "La roue tourne... 🎡";
 
-    const duration = 5000;
+    spinButton.disabled = true;
+    centerButton.disabled = true;
+
+    result.innerHTML = "🎡 <strong>La roue tourne...</strong>";
+
+    const duration = 6000;
+
     const startTime = performance.now();
 
-    const extraRotation = Math.PI * 2 * (5 + Math.random() * 5);
-    const initialRotation = rotation;
-    const targetRotation = initialRotation + extraRotation;
+    const startRotation = rotation;
+
+    // Plusieurs tours complets + position aléatoire
+
+    const extraRotation =
+        (Math.PI * 2 * 6) + Math.random() * Math.PI * 2;
+
+    const targetRotation = startRotation + extraRotation;
 
     function animate(now) {
+
         const elapsed = now - startTime;
+
         const progress = Math.min(elapsed / duration, 1);
 
-        // Animation avec ralentissement progressif
-        const ease = 1 - Math.pow(1 - progress, 4);
+        // Ralentissement progressif
 
-        rotation = initialRotation +
-            (targetRotation - initialRotation) * ease;
+        const ease = 1 - Math.pow(1 - progress, 5);
+
+        rotation = startRotation +
+            (targetRotation - startRotation) * ease;
 
         drawWheel();
 
         if (progress < 1) {
+
             requestAnimationFrame(animate);
+
         } else {
+
+            rotation = targetRotation;
+
+            drawWheel();
+
             spinning = false;
+
             spinButton.disabled = false;
-            showResult();
+            centerButton.disabled = false;
+
+            showWinner();
+
         }
+
     }
 
     requestAnimationFrame(animate);
+
 }
 
-function showResult() {
-    // Le pointeur est situé en haut de la roue
-    const pointerAngle = (2 * Math.PI - (rotation % (2 * Math.PI))) 
-        % (2 * Math.PI);
+// ===================================
+// DÉTERMINER LE GAGNANT
+// ===================================
 
-    const index = Math.floor(pointerAngle / arc);
-    const prize = prizes[index];
+function showWinner() {
 
-    result.textContent = "🎉 Résultat : " + prize + " !";
+    const normalizedRotation =
+        ((-rotation % (Math.PI * 2)) + Math.PI * 2)
+        % (Math.PI * 2);
+
+    const index = Math.floor(normalizedRotation / arc);
+
+    const winner = prizes[index];
+
+    result.innerHTML = "🏆 Résultat : <strong>" + winner + "</strong>";
+
+    prizeElement.textContent = winner;
+
+    overlay.classList.add("show");
+
+    launchConfetti();
+
 }
+
+// ===================================
+// CONFETTIS
+// ===================================
+
+function launchConfetti() {
+
+    const confettiColors = [
+        "#ffcf40",
+        "#ff5252",
+        "#42e8a4",
+        "#55aaff",
+        "#d67aff"
+    ];
+
+    for (let i = 0; i < 100; i++) {
+
+        const piece = document.createElement("div");
+
+        piece.className = "confetti";
+
+        piece.style.left = Math.random() * 100 + "vw";
+
+        piece.style.background =
+            confettiColors[
+                Math.floor(Math.random() * confettiColors.length)
+            ];
+
+        piece.style.animationDuration =
+            (2 + Math.random() * 3) + "s";
+
+        piece.style.animationDelay =
+            Math.random() * 1.5 + "s";
+
+        piece.style.borderRadius =
+            Math.random() > .5 ? "50%" : "2px";
+
+        document.body.appendChild(piece);
+
+        setTimeout(() => piece.remove(), 6000);
+
+    }
+
+}
+
+// ===================================
+// INTERACTIONS
+// ===================================
+
+// Clic sur toute la roue
+
+wheelArea.addEventListener("click", spinWheel);
+
+// Clic sur les boutons
 
 spinButton.addEventListener("click", spinWheel);
+centerButton.addEventListener("click", spinWheel);
 
-drawWheel();
-</script>
+// Fermer la fenêtre
 
-</body>
-</html>
+closeButton.addEventListener("click", () => {
+    overlay.classList.remove("show");
+});
+
+// Fermer en cliquant à l'extérieur
+
+overlay.addEventListener("click", (event) => {
+    if (event.target === overlay) {
+        overlay.classList.remove("show");
+    }
+});
