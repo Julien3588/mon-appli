@@ -2,15 +2,14 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quiz Brevet</title>
 <style>
-:root{--bg:#f6f7fb;--card:#fff;--tx:#1c2033;--mu:#6b7090;--ac:#4f46e5;--ok:#16a34a;--ko:#dc2626;--bd:#d9dcea}
-@media(prefers-color-scheme:dark){:root{--bg:#12141f;--card:#1c2030;--tx:#eceefa;--mu:#9aa0c3;--ac:#818cf8;--ok:#4ade80;--ko:#f87171;--bd:#33385a}}
+:root{color-scheme:light;--bg:#f6f7fb;--card:#ffffff;--tx:#1c2033;--mu:#6b7090;--ac:#4f46e5;--ok:#16a34a;--ko:#dc2626;--bd:#d9dcea}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+body{margin:0;background:#f6f7fb;color:#1c2033;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
 main{max-width:640px;margin:0 auto;padding:20px 16px}
-h1{font-size:1.5rem;margin:0 0 4px}
+h1{font-size:1.6rem;margin:0 0 4px}
 .sub{color:var(--mu);margin:0 0 20px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
 button{font:inherit;color:var(--tx);cursor:pointer}
@@ -23,8 +22,8 @@ button{font:inherit;color:var(--tx);cursor:pointer}
 .q{font-size:1.15rem;font-weight:600;margin:0 0 14px}
 .opts{display:grid;gap:8px}
 .opt{width:100%}
-.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}
-.opt.ko{border-color:var(--ko);background:color-mix(in srgb,var(--ko) 15%,var(--card))}
+.opt.ok{border-color:var(--ok);background:#dcfce7}
+.opt.ko{border-color:var(--ko);background:#fee2e2}
 .go{margin-top:14px;background:var(--ac);color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:600}
 .ghost{background:none;border:1px solid var(--bd);color:var(--tx)}
 .score{font-size:2.4rem;font-weight:700;margin:6px 0}
@@ -66,7 +65,7 @@ const D={
 ["Factoriser x² − 9 :","(x − 3)(x + 3)","(x − 3)²","(x + 3)²","x(x − 9)"],
 ["√49 = ?","7","6","8","24,5"],
 ["25 % de 80 = ?","20","25","40","16"],
-["Somme des angles d’un triangle ?","180°","90°","360°","148°"],
+["Somme des angles d’un triangle ?","180°","90°","360°","270°"],
 ["Médiane de 2 ; 5 ; 7 ; 9 ; 12 ?","7","5","9","6"],
 ["Probabilité d’obtenir 6 avec un dé équilibré ?","1/6","1/3","1/2","6"],
 ["Coefficient directeur de f(x) = 3x − 2 ?","3","−2","2","1/3"],
@@ -185,16 +184,20 @@ const D={
 ["Reply to « Thank you » :","You’re welcome.","Goodbye.","Please.","Sorry."],
 ["She is ___ than her brother.","taller","tallest","more tall","tall"]]
 };
+
 const app=document.getElementById("app");
-const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
 let S;
+
 function home(){
   app.innerHTML='<h1>Quiz Brevet</h1><p class="sub">20 questions par matière. Choisis une matière :</p><div class="grid">'+
-  Object.keys(D).map(m=>'<button class="mat" data-m="'+m+'"><b>'+m+'</b><br><small style="color:var(--mu)">20 questions</small></button>').join("")+'</div>';
+  Object.keys(D).map(m=>'<button class="mat" data-m="'+m+'"><b>'+m+'</b><br><small style="color:#6b7090">20 questions</small></button>').join("")+'</div>';
   app.querySelectorAll(".mat").forEach(b=>b.onclick=()=>start(b.dataset.m));
 }
-function start(m){S={m,qs:shuf(D[m]),i:0,sc:0,miss:[],done:false};show()}
+
+function start(m){S={m:m,qs:shuf(D[m]),i:0,sc:0,miss:[],done:false};show()}
+
 function show(){
   if(S.i>=S.qs.length)return end();
   const q=S.qs[S.i],opts=shuf(q.slice(1));S.done=false;
@@ -203,16 +206,31 @@ function show(){
   opts.map(o=>'<button class="opt">'+esc(o)+'</button>').join("")+'</div><div id="nx"></div></div>';
   app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(b,q));
 }
+
 function pick(b,q){
   if(S.done)return;S.done=true;
   const good=b.textContent===q[1];
   if(good)S.sc++;else S.miss.push(q);
-  app.querySelectorAll(".opt").forEach(o=>{o.disabled=true;if(o.textContent===q[1])o.classList.add("ok");else if(o===b)o.classList.add("ko")});
+  app.querySelectorAll(".opt").forEach(o=>{
+    o.disabled=true;
+    if(o.textContent===q[1])o.classList.add("ok");
+    else if(o===b)o.classList.add("ko");
+  });
   document.getElementById("nx").innerHTML='<button class="go">'+(S.i===19?"Voir le résultat":"Suivant")+'</button>';
   document.querySelector(".go").onclick=()=>{S.i++;show()};
 }
+
 function end(){
-  const n=S.sc,msg=n>=16?"Excellent !":n>=12?"Très bien !":n>=10?"Tu as la moyenne, continue !":"Il faut réviser, tu vas y arriver !";
+  const n=S.sc;
+  const msg=n>=16?"Excellent !":n>=12?"Très bien !":n>=10?"Tu as la moyenne, continue !":"Il faut réviser, tu vas y arriver !";
   app.innerHTML='<div class="card"><div class="top"><span>'+S.m+'</span></div><div class="score">'+n+' / 20</div><p>'+msg+' ('+(n*5)+' %)</p>'+
   (S.miss.length?'<h3>À revoir</h3>'+S.miss.map(q=>'<div class="miss">'+esc(q[0])+'<br>Bonne réponse : <b>'+esc(q[1])+'</b></div>').join(""):'<p>Aucune erreur, bravo !</p>')+
   '<button class="go" id="re">Rejouer</button> <button class="go ghost" id="hm">Autres matières</button></div>';
+  document.getElementById("re").onclick=()=>start(S.m);
+  document.getElementById("hm").onclick=home;
+}
+
+home();
+</script>
+</body>
+</html>
