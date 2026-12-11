@@ -15,7 +15,6 @@
     body {
       height: 100vh;
       overflow: hidden;
-      background: #0f172a;
       background:
         radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.24), transparent 45%),
         radial-gradient(circle at 85% 85%, rgba(236, 72, 153, 0.2), transparent 45%),
@@ -24,22 +23,18 @@
       color: #f8fafc;
       display: flex;
       align-items: center;
-@@ -25,17 +29,20 @@
+      justify-content: center;
+      padding: 16px;
+    }
 
     .app {
       width: 100%;
-      max-width: 1060px;
       max-width: 1080px;
       height: calc(100vh - 32px);
       max-height: 760px;
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
       gap: 24px;
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 20px;
-      padding: 20px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
       background: rgba(19, 27, 46, 0.86);
       backdrop-filter: blur(14px);
       border: 1px solid rgba(148, 163, 184, 0.2);
@@ -51,27 +46,25 @@
     }
 
     /* Zone gauche : la roue */
-@@ -48,19 +55,29 @@
+    .wheel-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 0;
     }
 
     .result-banner {
-      min-height: 44px;
       min-height: 48px;
       width: 100%;
-      background: #0f172a;
-      border: 1px solid #334155;
-      border-radius: 12px;
       background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(30, 41, 59, 0.85));
       border: 1px solid rgba(56, 189, 248, 0.35);
       border-radius: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.05rem;
       font-size: 1.08rem;
       font-weight: 700;
-      color: #38bdf8;
-      padding: 6px 14px;
       color: #7dd3fc;
       padding: 8px 16px;
       text-align: center;
@@ -88,7 +81,13 @@
     }
 
     .wheel-stage {
-@@ -74,64 +91,86 @@
+      position: relative;
+      flex: 1;
+      width: 100%;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       padding: 10px 0;
     }
 
@@ -107,17 +106,12 @@
 
     .pointer {
       position: absolute;
-      top: 4px;
       top: 2px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 10;
       width: 0;
       height: 0;
-      border-left: 16px solid transparent;
-      border-right: 16px solid transparent;
-      border-top: 30px solid #f43f5e;
-      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));
       border-left: 17px solid transparent;
       border-right: 17px solid transparent;
       border-top: 32px solid #fb7185;
@@ -131,7 +125,6 @@
       max-height: 100%;
       aspect-ratio: 1 / 1;
       border-radius: 50%;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
       border: 4px solid rgba(248, 250, 252, 0.22);
       box-shadow:
         0 14px 36px rgba(0, 0, 0, 0.55),
@@ -140,30 +133,21 @@
 
     .spin-btn {
       width: 100%;
-      max-width: 280px;
-      padding: 12px 24px;
-      font-size: 1rem;
-      font-weight: 700;
       max-width: 300px;
       padding: 13px 26px;
       font-size: 1.02rem;
       font-weight: 800;
       letter-spacing: 0.02em;
       border: none;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #22c55e, #16a34a);
       border-radius: 14px;
       background: linear-gradient(135deg, #10b981, #06b6d4 55%, #6366f1);
       color: #fff;
       cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.2s ease, filter 0.2s ease;
       box-shadow: 0 10px 25px rgba(16, 185, 129, 0.32);
       transition: transform 0.14s ease, opacity 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
     }
 
     .spin-btn:hover:not(:disabled) {
-      filter: brightness(1.07);
-      transform: translateY(-1px);
       filter: brightness(1.1);
       transform: translateY(-2px);
       box-shadow: 0 14px 30px rgba(56, 189, 248, 0.4);
@@ -174,7 +158,6 @@
     }
 
     .spin-btn:disabled {
-      opacity: 0.5;
       opacity: 0.45;
       cursor: not-allowed;
       box-shadow: none;
@@ -184,10 +167,6 @@
     .controls-panel {
       display: flex;
       flex-direction: column;
-      background: #0f172a;
-      border: 1px solid #334155;
-      border-radius: 16px;
-      padding: 16px;
       background: rgba(11, 17, 32, 0.78);
       border: 1px solid rgba(148, 163, 184, 0.18);
       border-radius: 18px;
@@ -195,16 +174,15 @@
       min-height: 0;
     }
 
-@@ -140,70 +179,86 @@
+    .panel-header {
+      display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 12px;
       margin-bottom: 14px;
     }
 
     .panel-header h2 {
-      font-size: 1rem;
       font-size: 1.02rem;
       font-weight: 700;
       background: linear-gradient(90deg, #f8fafc, #93c5fd);
@@ -213,33 +191,23 @@
     }
 
     .shuffle-btn {
-      padding: 6px 12px;
       padding: 7px 13px;
       font-size: 0.85rem;
-      font-weight: 600;
-      border-radius: 8px;
-      border: 1px solid #475569;
-      background: #1e293b;
-      color: #f8fafc;
       font-weight: 700;
       border-radius: 10px;
       border: 1px solid rgba(168, 85, 247, 0.45);
       background: linear-gradient(135deg, rgba(126, 34, 206, 0.35), rgba(219, 39, 119, 0.35));
       color: #f5d0fe;
       cursor: pointer;
-      transition: background 0.15s ease, transform 0.1s ease;
       transition: background 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
       white-space: nowrap;
     }
 
-    .shuffle-btn:hover {
-      background: #334155;
     .shuffle-btn:hover:not(:disabled) {
       background: linear-gradient(135deg, rgba(147, 51, 234, 0.55), rgba(236, 72, 153, 0.55));
       border-color: rgba(244, 114, 182, 0.8);
     }
 
-    .shuffle-btn:active {
     .shuffle-btn:active:not(:disabled) {
       transform: scale(0.96);
     }
@@ -252,17 +220,12 @@
     .add-form {
       display: flex;
       gap: 8px;
-      margin-bottom: 12px;
       margin-bottom: 14px;
     }
 
     .add-form input {
       flex: 1;
       min-width: 0;
-      padding: 9px 12px;
-      border-radius: 9px;
-      border: 1px solid #334155;
-      background: #1e293b;
       padding: 10px 13px;
       border-radius: 10px;
       border: 1px solid rgba(148, 163, 184, 0.25);
@@ -279,14 +242,9 @@
     }
 
     .add-btn {
-      padding: 9px 14px;
-      border-radius: 9px;
       padding: 10px 16px;
       border-radius: 10px;
       border: none;
-      background: #38bdf8;
-      color: #0f172a;
-      font-weight: 700;
       background: linear-gradient(135deg, #38bdf8, #818cf8);
       color: #090d1a;
       font-weight: 800;
@@ -296,7 +254,6 @@
     }
 
     .add-btn:hover {
-      filter: brightness(1.08);
       filter: brightness(1.1);
     }
 
@@ -305,7 +262,12 @@
     }
 
     .items-list {
-@@ -216,21 +271,37 @@
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
       padding-right: 4px;
     }
 
@@ -321,11 +283,6 @@
     .item-row {
       display: flex;
       align-items: center;
-      gap: 8px;
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 9px;
-      padding: 6px 8px;
       gap: 10px;
       background: rgba(30, 41, 59, 0.72);
       border: 1px solid rgba(148, 163, 184, 0.16);
@@ -340,8 +297,6 @@
     }
 
     .color-dot {
-      width: 12px;
-      height: 12px;
       width: 13px;
       height: 13px;
       border-radius: 50%;
@@ -350,53 +305,105 @@
     }
 
     .item-row input {
-@@ -239,7 +310,8 @@
+      flex: 1;
+      min-width: 0;
       background: transparent;
       border: none;
       color: #f8fafc;
-      font-size: 0.9rem;
       font-size: 0.92rem;
       font-weight: 500;
       outline: none;
     }
 
-@@ -253,17 +325,18 @@
+    .item-row input:focus {
+      border-bottom: 1px solid #38bdf8;
+    }
+
+    .remove-btn {
+      background: transparent;
+      border: none;
       color: #94a3b8;
       font-size: 1rem;
       cursor: pointer;
-      padding: 2px 6px;
-      border-radius: 6px;
       padding: 3px 7px;
       border-radius: 7px;
       transition: color 0.15s ease, background 0.15s ease;
     }
 
     .remove-btn:hover {
-      color: #f43f5e;
-      background: rgba(244, 63, 94, 0.12);
       color: #fb7185;
       background: rgba(244, 63, 94, 0.16);
     }
 
     .panel-footer {
-      margin-top: 10px;
       margin-top: 12px;
       font-size: 0.78rem;
       color: #94a3b8;
       text-align: center;
-@@ -325,19 +398,29 @@
+    }
+
+    @media (max-width: 780px) {
+      body {
+        height: auto;
+        overflow: auto;
+      }
+
+      .app {
+        height: auto;
+        max-height: none;
+        grid-template-columns: 1fr;
+      }
+
+      .wheel-stage {
+        height: 290px;
+      }
+
+      .items-list {
+        max-height: 220px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <section class="wheel-panel">
+      <div class="result-banner" id="resultBanner">Ajoutez vos choix puis lancez la roue</div>
+
+      <div class="wheel-stage">
+        <div class="pointer" aria-hidden="true"></div>
+        <canvas id="wheelCanvas" width="480" height="480"></canvas>
+      </div>
+
+      <button class="spin-btn" id="spinBtn" type="button">Tourner la roue</button>
+    </section>
+
+    <aside class="controls-panel">
+      <div class="panel-header">
+        <h2>Cases de la roue (<span id="countLabel">0</span>)</h2>
+        <button class="shuffle-btn" id="shuffleBtn" type="button" title="Mélanger les cases">
+          🔀 Mélanger
+        </button>
+      </div>
+
+      <form class="add-form" id="addForm">
+        <input
+          type="text"
+          id="newItemInput"
+          placeholder="Nouvelle case..."
+          maxlength="40"
+          autocomplete="off"
+        />
+        <button class="add-btn" type="submit">Ajouter</button>
+      </form>
 
       <div class="items-list" id="itemsList"></div>
 
-      <div class="panel-footer">2 cases minimum pour lancer la roue</div>
       <div class="panel-footer">2 cases minimum pour lancer la roue • Rotation douce continue</div>
     </aside>
   </main>
 
   <script>
     const PALETTE = [
-      "#ef4444", "#f97316", "#eab308", "#22c55e",
-      "#06b6d4", "#3b82f6", "#8b5cf6", "#ec4899"
       "#f43f5e", // rose corail
       "#f97316", // orange vif
       "#facc15", // jaune soleil
@@ -417,13 +424,14 @@
 
     const canvas = document.getElementById("wheelCanvas");
     const ctx = canvas.getContext("2d");
-@@ -349,6 +432,223 @@
+    const itemsListEl = document.getElementById("itemsList");
+    const countLabelEl = document.getElementById("countLabel");
+    const addForm = document.getElementById("addForm");
+    const newItemInput = document.getElementById("newItemInput");
+    const shuffleBtn = document.getElementById("shuffleBtn");
     const spinBtn = document.getElementById("spinBtn");
     const resultBanner = document.getElementById("resultBanner");
 
-    function getDisplayLabel(idx) {
-      const val = (items[idx] || "").trim();
-      return val
     function setBanner(text, isWinner = false) {
       resultBanner.textContent = text;
       resultBanner.classList.toggle("winner", isWinner);
